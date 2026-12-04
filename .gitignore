@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.local
+synapse.db
+synapse.db-wal
+synapse.db-shm
+*.db
+*.log
+.DS_Store

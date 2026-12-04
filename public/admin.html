@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYNAPSE '27 — Organizer Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-[#f8fafc] text-slate-900">
+  <!-- 6-Digit PIN Lock Overlay -->
+  <div id="pin-overlay" class="fixed inset-0 z-50 bg-[#f8fafc] flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white border-2 border-slate-900 shadow-[8px_8px_0_#ccff00,8px_8px_0_2px_#0f172a] p-6 space-y-4">
+      <div class="font-mono text-xs font-bold bg-[#ccff00] text-slate-900 inline-block px-2 py-0.5 border border-slate-900">
+        RESTRICTED // ADMIN ACCESS
+      </div>
+      <h1 class="text-2xl font-bold uppercase">Enter 6-Digit PIN</h1>
+      <p class="text-xs font-mono text-slate-600">SYNAPSE '27 Organizer Console requires authorization.</p>
+      <form id="pin-form" class="space-y-3">
+        <input
+          id="pin-input"
+          type="password"
+          inputmode="numeric"
+          maxlength="6"
+          pattern="\d{6}"
+          required
+          placeholder="••••••"
+          class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-900 focus:border-indigo-600 outline-none font-mono text-center text-2xl tracking-[0.4em]"
+        />
+        <button type="submit" class="w-full brutal-btn py-3 text-xs font-mono">UNLOCK CONSOLE →</button>
+        <div id="pin-error" class="hidden p-2.5 bg-red-50 border-2 border-red-600 text-red-700 font-mono text-xs text-center"></div>
+      </form>
+      <a href="/" class="block text-center font-mono text-xs text-slate-500 hover:text-slate-900 underline">← Return to Main Portal</a>
+    </div>
+  </div>
+
+  <header class="border-b-2 border-slate-900 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="/" class="px-2.5 py-1 bg-[#ccff00] text-slate-900 border-2 border-slate-900 font-mono font-bold text-sm">SYN27</a>
+        <span class="font-bold uppercase text-slate-900">Organizer Admin Console</span>
+      </div>
+      <div class="flex items-center gap-3 font-mono text-xs">
+        <button id="refresh-btn" class="brutal-btn px-3 py-1.5">REFRESH</button>
+        <button id="lock-btn" class="brutal-btn-outline px-3 py-1.5">LOCK</button>
+        <a href="/" class="text-slate-600 hover:text-slate-900 font-bold">← PORTAL</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <div id="admin-error" class="hidden p-4 bg-red-50 border-2 border-red-600 text-red-700 font-mono text-xs"></div>
+
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="brutal-card p-5">
+        <div class="font-mono text-xs text-slate-500">TOTAL REGISTRATIONS</div>
+        <div id="stat-total" class="text-3xl font-bold text-slate-900 mt-2">0</div>
+      </div>
+      <div class="brutal-card p-5">
+        <div class="font-mono text-xs text-slate-500">CONFIRMED PASSES</div>
+        <div id="stat-confirmed" class="text-3xl font-bold text-indigo-600 mt-2">0</div>
+      </div>
+      <div class="brutal-card p-5">
+        <div class="font-mono text-xs text-slate-500">REVENUE COLLECTED</div>
+        <div id="stat-revenue" class="text-3xl font-bold text-teal-700 mt-2">₹0</div>
+      </div>
+      <div class="brutal-card p-5">
+        <div class="font-mono text-xs text-slate-500">GATE CHECK-INS</div>
+        <div id="stat-checkins" class="text-3xl font-bold text-slate-900 mt-2">0</div>
+      </div>
+    </section>
+
+    <section class="p-5 bg-white border-2 border-slate-900">
+      <div class="font-mono text-xs font-bold text-slate-600 mb-3">TRACK BREAKDOWN</div>
+      <div id="track-breakdown" class="flex flex-wrap gap-3 font-mono text-xs"></div>
+    </section>
+
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <input id="filter-q" type="search" placeholder="Search ticket, name, email, college..." class="px-3 py-2 bg-white border-2 border-slate-900 font-mono text-xs w-64 outline-none" />
+          <select id="filter-track" class="px-3 py-2 bg-white border-2 border-slate-900 font-mono text-xs outline-none">
+            <option value="">All Tracks</option>
+            <option value="software">AI / Cyber / Hackathon</option>
+            <option value="robotics">Hardware &amp; Expo</option>
+            <option value="startup">Pitching</option>
+            <option value="cultural">UI/UX &amp; Fun</option>
+            <option value="gaming">Quiz &amp; Hunt</option>
+            <option value="general">General</option>
+          </select>
+          <select id="filter-status" class="px-3 py-2 bg-white border-2 border-slate-900 font-mono text-xs outline-none">
+            <option value="">All Statuses</option>
+            <option value="CONFIRMED">CONFIRMED</option>
+            <option value="PENDING">PENDING</option>
+          </select>
+        </div>
+        <button id="export-csv-btn" class="brutal-btn-outline px-4 py-2 text-xs font-mono">EXPORT CSV ↓</button>
+      </div>
+
+      <div class="overflow-x-auto border-2 border-slate-900 bg-white shadow-[4px_4px_0_#0f172a]">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead class="bg-slate-100 font-mono text-slate-700 border-b-2 border-slate-900">
+            <tr>
+              <th class="p-3">TICKET ID</th>
+              <th class="p-3">STUDENT</th>
+              <th class="p-3">COLLEGE</th>
+              <th class="p-3">EVENT / TRACK</th>
+              <th class="p-3">FEE / PAYMENT</th>
+              <th class="p-3">STATUS</th>
+              <th class="p-3">GATE CHECK-IN</th>
+            </tr>
+          </thead>
+          <tbody id="registrations-tbody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t-2 border-slate-900 bg-white py-5 text-center font-mono text-xs text-slate-600">
+    SYNAPSE '27 • Initiated by VERVE Club, IILM University | Site by Mayank
+  </footer>
+
+  <script>
+    'use strict';
+    const STORAGE_KEY = 'synapse_admin_pin';
+    const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    function getPin() {
+      return sessionStorage.getItem(STORAGE_KEY) || '';
+    }
+
+    function showLock() {
+      sessionStorage.removeItem(STORAGE_KEY);
+      document.getElementById('pin-overlay').classList.remove('hidden');
+      document.getElementById('pin-input').value = '';
+      document.getElementById('pin-input').focus();
+    }
+
+    function hideLock() {
+      document.getElementById('pin-overlay').classList.add('hidden');
+    }
+
+    async function loadAdminData() {
+      const pin = getPin();
+      if (!pin) {
+        showLock();
+        return;
+      }
+
+      const errBox = document.getElementById('admin-error');
+      errBox.classList.add('hidden');
+
+      try {
+        const q = document.getElementById('filter-q').value.trim();
+        const track = document.getElementById('filter-track').value;
+        const status = document.getElementById('filter-status').value;
+
+        const qs = new URLSearchParams();
+        if (q) qs.set('q', q);
+        if (track) qs.set('track', track);
+        if (status) qs.set('status', status);
+
+        const headers = { 'x-admin-token': pin };
+        const [statsRes, regsRes] = await Promise.all([
+          fetch('/api/admin/stats', { headers }),
+          fetch(`/api/admin/registrations?${qs.toString()}`, { headers })
+        ]);
+
+        if (statsRes.status === 401 || regsRes.status === 401) {
+          showLock();
+          return;
+        }
+
+        const stats = await statsRes.json();
+        const regs = await regsRes.json();
+
+        if (!statsRes.ok || !regsRes.ok) {
+          errBox.textContent = stats.error || regs.error || 'Failed to load admin data.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        document.getElementById('stat-total').textContent = stats.totalRegistrations;
+        document.getElementById('stat-confirmed').textContent = stats.confirmedRegistrations;
+        document.getElementById('stat-revenue').textContent = `₹${stats.totalRevenue}`;
+        document.getElementById('stat-checkins').textContent = stats.totalCheckins;
+
+        const breakdown = document.getElementById('track-breakdown');
+        const entries = Object.entries(stats.trackCounts || {});
+        breakdown.innerHTML = entries.length
+          ? entries.map(([k, v]) => `<span class="px-3 py-1 bg-slate-100 border border-slate-900">${esc(k.toUpperCase())}: <strong class="text-indigo-700">${v}</strong></span>`).join('')
+          : '<span class="text-slate-500">No registrations yet.</span>';
+
+        const tbody = document.getElementById('registrations-tbody');
+        if (!regs.registrations.length) {
+          tbody.innerHTML = '<tr><td colspan="7" class="p-6 text-center font-mono text-slate-500">No matching registrations found.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = regs.registrations.map((r) => `
+          <tr class="hover:bg-slate-50">
+            <td class="p-3 font-mono font-bold text-indigo-700">${esc(r.ticketId)}</td>
+            <td class="p-3">
+              <div class="font-bold text-slate-900">${esc(r.fullName)}</div>
+              <div class="text-slate-500 font-mono text-[11px]">${esc(r.email)}</div>
+            </td>
+            <td class="p-3 text-slate-700">${esc(r.college)}</td>
+            <td class="p-3">
+              <div class="font-semibold text-slate-900">${esc(r.eventName)}</div>
+              <div class="font-mono text-[10px] text-teal-700 uppercase">${esc(r.track)} • ${esc(r.role)}</div>
+            </td>
+            <td class="p-3 font-mono">
+              <div class="font-bold">₹${Number(r.amount || 0)}</div>
+              <div class="text-[10px] text-slate-500">${esc(r.paymentStatus || 'PENDING')}</div>
+            </td>
+            <td class="p-3 font-mono">
+              <span class="px-2 py-0.5 border font-bold ${r.registrationStatus === 'CONFIRMED' ? 'border-teal-700 bg-teal-50 text-teal-800' : 'border-slate-400 text-slate-600'}">${esc(r.registrationStatus)}</span>
+            </td>
+            <td class="p-3 font-mono">
+              ${r.checkedIn ? `<span class="text-teal-700 font-bold">CHECKED IN (${esc(r.checkinTime)})</span>` : '<span class="text-slate-400">NOT SCANNED</span>'}
+            </td>
+          </tr>
+        `).join('');
+      } catch {
+        errBox.textContent = 'Network error loading admin data.';
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (getPin()) {
+        hideLock();
+        loadAdminData();
+      } else {
+        showLock();
+      }
+
+      document.getElementById('pin-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const err = document.getElementById('pin-error');
+        err.classList.add('hidden');
+        const pin = document.getElementById('pin-input').value.trim();
+
+        try {
+          const res = await fetch('/api/auth/verify-pin', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ scope: 'admin', pin })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.success) {
+            err.textContent = data.error || `Error (${res.status}): Incorrect PIN or server needs restart.`;
+            err.classList.remove('hidden');
+            return;
+          }
+          sessionStorage.setItem(STORAGE_KEY, pin);
+          hideLock();
+          loadAdminData();
+        } catch {
+          err.textContent = 'Cannot reach server. Ensure node server.js is running.';
+          err.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('lock-btn').addEventListener('click', showLock);
+      document.getElementById('refresh-btn').addEventListener('click', loadAdminData);
+      document.getElementById('filter-q').addEventListener('input', loadAdminData);
+      document.getElementById('filter-track').addEventListener('change', loadAdminData);
+      document.getElementById('filter-status').addEventListener('change', loadAdminData);
+      document.getElementById('export-csv-btn').addEventListener('click', async () => {
+        const pin = getPin();
+        if (!pin) return showLock();
+        const q = document.getElementById('filter-q').value.trim();
+        const track = document.getElementById('filter-track').value;
+        const status = document.getElementById('filter-status').value;
+        const qs = new URLSearchParams({ format: 'csv' });
+        if (q) qs.set('q', q);
+        if (track) qs.set('track', track);
+        if (status) qs.set('status', status);
+
+        const res = await fetch(`/api/admin/registrations?${qs.toString()}`, {
+          headers: { 'x-admin-token': pin }
+        });
+        if (!res.ok) return showLock();
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'synapse-2027-registrations.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    });
+  </script>
+</body>
+</html>

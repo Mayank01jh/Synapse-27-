@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYNAPSE '27 — VERVE Club | IILM University, Gurugram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-[#f8fafc] text-slate-900">
+  <!-- Top Telemetry Ticker -->
+  <div class="no-print bg-white text-slate-900 font-mono text-xs font-bold py-1.5 overflow-hidden border-b-2 border-slate-900">
+    <div class="marquee-track items-center">
+      <span class="px-2 py-0.5 bg-[#ef4444] text-white border border-slate-900">SYNAPSE '27 // 19–20 JAN 2027</span>
+      <span class="px-2 py-0.5 bg-[#2563eb] text-white border border-slate-900">VERVE CLUB • IILM UNIVERSITY GURUGRAM</span>
+      <span class="px-2 py-0.5 bg-[#16a34a] text-white border border-slate-900">13 COMPETITIONS • 8AM–8PM</span>
+      <span class="px-2 py-0.5 bg-[#ccff00] text-slate-900 border border-slate-900">SITE BY MAYANK</span>
+      <span class="px-2 py-0.5 bg-[#ef4444] text-white border border-slate-900">SYNAPSE '27 // 19–20 JAN 2027</span>
+      <span class="px-2 py-0.5 bg-[#2563eb] text-white border border-slate-900">VERVE CLUB • IILM UNIVERSITY GURUGRAM</span>
+      <span class="px-2 py-0.5 bg-[#16a34a] text-white border border-slate-900">13 COMPETITIONS • 8AM–8PM</span>
+      <span class="px-2 py-0.5 bg-[#ccff00] text-slate-900 border border-slate-900">SITE BY MAYANK</span>
+      <span class="px-2 py-0.5 bg-[#ef4444] text-white border border-slate-900">SYNAPSE '27 // 19–20 JAN 2027</span>
+      <span class="px-2 py-0.5 bg-[#2563eb] text-white border border-slate-900">VERVE CLUB • IILM UNIVERSITY GURUGRAM</span>
+      <span class="px-2 py-0.5 bg-[#16a34a] text-white border border-slate-900">13 COMPETITIONS • 8AM–8PM</span>
+      <span class="px-2 py-0.5 bg-[#ccff00] text-slate-900 border border-slate-900">SITE BY MAYANK</span>
+      <span class="px-2 py-0.5 bg-[#ef4444] text-white border border-slate-900">SYNAPSE '27 // 19–20 JAN 2027</span>
+      <span class="px-2 py-0.5 bg-[#2563eb] text-white border border-slate-900">VERVE CLUB • IILM UNIVERSITY GURUGRAM</span>
+      <span class="px-2 py-0.5 bg-[#16a34a] text-white border border-slate-900">13 COMPETITIONS • 8AM–8PM</span>
+      <span class="px-2 py-0.5 bg-[#ccff00] text-slate-900 border border-slate-900">SITE BY MAYANK</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3">
+        <span class="px-2.5 py-1 bg-[#ccff00] text-slate-900 border-2 border-slate-900 font-mono font-bold text-sm tracking-tight">SYN27</span>
+        <span class="font-bold tracking-tight text-lg text-slate-900">SYNAPSE <span class="bg-[#ccff00] px-1 border border-slate-900">'27</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-mono text-slate-700 font-semibold">
+        <a href="#about" class="hover:text-indigo-600">ABOUT</a>
+        <a href="#tracks" class="hover:text-indigo-600">EVENTS</a>
+        <a href="#schedule" class="hover:text-indigo-600">SCHEDULE</a>
+        <a href="#coordination" class="hover:text-indigo-600">TEAM</a>
+        <a href="#faq" class="hover:text-indigo-600">FAQ</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="open-lookup-btn" class="brutal-btn-blue px-3 py-2 text-xs font-mono">
+          FIND PASS
+        </button>
+        <button id="open-register-nav" class="brutal-btn px-4 py-2 text-xs font-mono">
+          REGISTER
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero & Kinetic Broadsheet -->
+    <section class="no-print relative border-b-2 border-slate-900 overflow-hidden bg-white/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 relative z-10">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 bg-[#ccff00] border-2 border-slate-900 font-mono text-xs font-bold text-slate-900 mb-6">
+            <span class="w-2.5 h-2.5 bg-red-600 inline-block live-dot"></span>
+            <span>19–20 JANUARY 2027 (TENTATIVE) • 8:00 AM – 6:00 PM</span>
+            <span class="text-slate-600">|</span>
+            <span class="text-blue-700">VERVE CLUB • IILM UNIVERSITY</span>
+          </div>
+          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[0.95] uppercase text-slate-900">
+            SYNAPSE '27<br />
+            <span class="bg-[#ccff00] px-2 border-2 border-slate-900 inline-block my-1">INNOVATE.</span>
+            <span class="text-[#2563eb]">BUILD.</span><br />
+            <span class="text-[#ef4444]">COMPETE.</span>
+          </h1>
+          <p class="mt-6 text-slate-700 text-lg max-w-2xl leading-relaxed">
+            The flagship inter-college technical &amp; innovation festival of <strong>IILM University, Gurugram</strong>.
+            Organized collaboratively by all technical clubs led by <strong>VERVE IILM</strong> — bringing together student innovators, developers, hardware engineers, and entrepreneurs.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <button id="hero-register-btn" class="brutal-btn-red px-6 py-3.5 text-sm font-mono">
+              CLAIM YOUR PASS →
+            </button>
+            <a href="#tracks" class="brutal-btn-green px-6 py-3.5 text-sm font-mono">
+              EXPLORE 14 EVENTS
+            </a>
+          </div>
+          <div class="mt-12 grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div class="p-4 bg-white border-2 border-slate-900 shadow-[4px_4px_0_#2563eb,4px_4px_0_2px_#0f172a]">
+              <div class="text-2xl font-bold text-[#2563eb]">2 DAYS</div>
+              <div class="font-mono text-xs text-slate-600 mt-1">19–20 JAN 2027</div>
+            </div>
+            <div class="p-4 bg-white border-2 border-slate-900 shadow-[4px_4px_0_#ef4444,4px_4px_0_2px_#0f172a]">
+              <div class="text-2xl font-bold text-[#ef4444]">14</div>
+              <div class="font-mono text-xs text-slate-600 mt-1">OFFICIAL EVENTS</div>
+            </div>
+            <div class="p-4 bg-white border-2 border-slate-900 shadow-[4px_4px_0_#16a34a,4px_4px_0_2px_#0f172a] col-span-2 sm:col-span-1">
+              <div class="text-2xl font-bold text-[#16a34a]">8AM–8PM</div>
+              <div class="font-mono text-xs text-slate-600 mt-1">CAMPUS TIMINGS</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 relative flex flex-col items-center justify-center gap-4">
+          <div id="cartoon-hero-mascot" class="w-full flex justify-center -mb-6 relative z-10"></div>
+          <div class="w-full max-w-md border-2 border-slate-900 bg-white shadow-[8px_8px_0_#ccff00,8px_8px_0_2px_#0f172a] p-6 sm:p-8 space-y-5 relative z-20">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-bold text-slate-900 bg-[#ccff00] px-2.5 py-1 border border-slate-900">
+                LIVE COUNTDOWN
+              </span>
+              <span class="font-mono text-xs font-bold text-[#ef4444]">
+                19 JAN 2027 • 08:00 IST
+              </span>
+            </div>
+
+            <div>
+              <h2 class="text-2xl font-bold uppercase tracking-tight text-slate-900">
+                Doors Open In
+              </h2>
+              <p class="font-mono text-xs text-slate-600 mt-1">
+                IILM University, Gurugram — VERVE Club
+              </p>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2.5 text-center">
+              <div class="p-3 bg-blue-50 border-2 border-slate-900">
+                <div id="cd-days" class="font-mono text-2xl sm:text-3xl font-bold text-[#2563eb] tabular-nums">00</div>
+                <div class="font-mono text-[10px] font-bold text-slate-700 mt-1">DAYS</div>
+              </div>
+              <div class="p-3 bg-red-50 border-2 border-slate-900">
+                <div id="cd-hours" class="font-mono text-2xl sm:text-3xl font-bold text-[#ef4444] tabular-nums">00</div>
+                <div class="font-mono text-[10px] font-bold text-slate-700 mt-1">HRS</div>
+              </div>
+              <div class="p-3 bg-green-50 border-2 border-slate-900">
+                <div id="cd-mins" class="font-mono text-2xl sm:text-3xl font-bold text-[#16a34a] tabular-nums">00</div>
+                <div class="font-mono text-[10px] font-bold text-slate-700 mt-1">MIN</div>
+              </div>
+              <div class="p-3 bg-[#ccff00] border-2 border-slate-900">
+                <div id="cd-secs" class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 tabular-nums">00</div>
+                <div class="font-mono text-[10px] font-bold text-slate-900 mt-1">SEC</div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t-2 border-slate-200 font-mono text-xs text-slate-700 flex items-center justify-between">
+              <span>GANESH VANDANA &amp; ID CHECK</span>
+              <span class="font-bold text-indigo-700">08:00 AM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About VERVE & IILM -->
+    <section id="about" class="no-print py-16 border-b-2 border-slate-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-5">
+          <div class="font-mono text-xs font-bold text-indigo-600 uppercase tracking-widest mb-2">01 // INSTITUTIONAL INITIATIVE</div>
+          <h2 class="text-3xl font-bold uppercase text-slate-900">Initiated by VERVE Club, IILM University</h2>
+          <p class="mt-4 text-slate-700 leading-relaxed">
+            SYNAPSE '27 is a unified institutional initiative jointly organized by all technical clubs of IILM University, Gurugram, led by <strong>VERVE IILM</strong>. Designed for BTech students and invited colleges across Delhi-NCR, it fosters problem-solving, teamwork, and hands-on learning.
+          </p>
+          <div class="mt-4 p-3 bg-[#ccff00] border-2 border-slate-900 font-mono text-xs font-bold text-slate-900">
+            <strong>VENUES:</strong> Auditorium • Café 3 • New Building Classes • Lawn Area
+          </div>
+        </div>
+        <div class="md:col-span-7 grid sm:grid-cols-3 gap-4">
+          <div class="brutal-card card-blue p-5 border-t-4 border-t-[#2563eb] reveal-up">
+            <div id="cartoon-day1" class="mb-2"></div>
+            <div class="font-mono text-xs font-bold text-[#2563eb]">DAY 1 • 19 JAN</div>
+            <div class="font-bold text-lg mt-1">Innovation &amp; Competition</div>
+            <p class="text-xs text-slate-600 mt-2">Ganesh Vandana welcome, Prompt Wars (Hack2Skill), Capture The Flag (CTF), UI/UX Design, and Tech Quiz.</p>
+          </div>
+          <div class="brutal-card card-green p-5 border-t-4 border-t-[#16a34a] reveal-up">
+            <div id="cartoon-day2" class="mb-2"></div>
+            <div class="font-mono text-xs font-bold text-[#16a34a]">DAY 2 • 20 JAN</div>
+            <div class="font-bold text-lg mt-1">Hackathon &amp; Grand Finale</div>
+            <p class="text-xs text-slate-600 mt-2">6-Hour Software &amp; Hardware+ Hackathon, Tech Expo, Treasure Hunt, Workshops, Innovation Pitching &amp; JAM.</p>
+          </div>
+          <div class="brutal-card card-red p-5 border-t-4 border-t-[#ef4444] reveal-up">
+            <div id="cartoon-trophy" class="mb-2"></div>
+            <div class="font-mono text-xs font-bold text-[#ef4444]">EXTERNAL SECURITY</div>
+            <div class="font-bold text-lg mt-1">Verified Visitor Passes</div>
+            <p class="text-xs text-slate-600 mt-2">Online pre-registration with valid College IDs and QR main-gate clearance in coordination with campus security.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tracks & Filterable Events Directory -->
+    <section id="tracks" class="no-print py-16 border-b-2 border-slate-900 bg-white/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <div class="font-mono text-xs font-bold text-indigo-600 uppercase tracking-widest mb-2">02 // OFFICIAL DIRECTORY</div>
+            <h2 class="text-3xl sm:text-4xl font-bold uppercase text-slate-900">Competitions &amp; Events</h2>
+          </div>
+          <input
+            id="event-search"
+            type="search"
+            placeholder="Search events, venues, formats..."
+            class="w-full md:w-72 px-4 py-2.5 bg-white border-2 border-slate-900 focus:border-indigo-600 outline-none font-mono text-xs text-slate-900"
+          />
+        </div>
+
+        <div id="events-grid" class="space-y-12"></div>
+      </div>
+    </section>
+
+    <!-- Dedicated Accommodation & Food Section (Separated from Competitions) -->
+    <section id="hospitality" class="no-print py-16 border-b-2 border-slate-900 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="font-mono text-xs font-bold text-[#16a34a] uppercase tracking-widest mb-2">02B // STAY &amp; CATERING</div>
+        <h2 class="text-3xl font-bold uppercase text-slate-900 mb-2">Accommodation &amp; Food Arrangement</h2>
+        <p class="text-sm text-slate-600 mb-8 max-w-2xl">Separate on-campus hostel/guesthouse stay and Café 3 meal arrangements for outstation and local participants.</p>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="brutal-card card-blue p-6 border-t-4 border-t-[#2563eb] flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs mb-3">
+                <span class="px-2 py-0.5 bg-[#2563eb] text-white border border-slate-900 font-bold">ACCOMMODATION</span>
+                <span class="px-2 py-0.5 bg-[#ccff00] border border-slate-900 font-bold">₹400 / NIGHT</span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">On-Campus Hostel / Guesthouse Stay</h3>
+              <p class="text-sm text-slate-600 mt-2">Safe, supervised campus stay for external college teams (1 or 2 nights) with Wi-Fi and power backup.</p>
+            </div>
+            <button data-book-hospitality="1-night" class="mt-5 w-full brutal-btn-blue py-2.5 text-xs font-mono">BOOK STAY (₹400/NIGHT) →</button>
+          </div>
+
+          <div class="brutal-card card-green p-6 border-t-4 border-t-[#16a34a] flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs mb-3">
+                <span class="px-2 py-0.5 bg-[#16a34a] text-white border border-slate-900 font-bold">MORNING &amp; BREAK</span>
+                <span class="px-2 py-0.5 bg-[#ccff00] border border-slate-900 font-bold">₹50</span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">Snack &amp; Breakfast Pass</h3>
+              <p class="text-sm text-slate-600 mt-2">Morning breakfast and afternoon tea/snack refreshments served at Café 3.</p>
+            </div>
+            <button data-book-hospitality="snack" class="mt-5 w-full brutal-btn-green py-2.5 text-xs font-mono">ADD SNACK &amp; BREAKFAST (₹50) →</button>
+          </div>
+
+          <div class="brutal-card card-red p-6 border-t-4 border-t-[#ef4444] flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs mb-3">
+                <span class="px-2 py-0.5 bg-[#ef4444] text-white border border-slate-900 font-bold">FULL MEALS</span>
+                <span class="px-2 py-0.5 bg-[#ccff00] border border-slate-900 font-bold">₹88</span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">Lunch &amp; Dinner Pass</h3>
+              <p class="text-sm text-slate-600 mt-2">Full hygienic lunch and dinner thali/buffet arrangement at the IILM University dining zone.</p>
+            </div>
+            <button data-book-hospitality="lunch" class="mt-5 w-full brutal-btn-red py-2.5 text-xs font-mono">ADD LUNCH &amp; DINNER (₹88) →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Day Official Event Flow -->
+    <section id="schedule" class="no-print py-16 border-b-2 border-slate-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <div class="font-mono text-xs font-bold text-indigo-600 uppercase tracking-widest mb-2">03 // OFFICIAL EVENT FLOW</div>
+            <h2 class="text-3xl font-bold uppercase text-slate-900">2-Day Schedule (8:00 AM – 8:00 PM)</h2>
+          </div>
+          <div class="flex gap-2 font-mono text-xs">
+            <button data-day="day1" class="day-tab px-4 py-2 border-2 border-slate-900 bg-[#ccff00] text-slate-900 font-bold">DAY 01 • 19 JAN (INNOVATION)</button>
+            <button data-day="day2" class="day-tab px-4 py-2 border-2 border-slate-900 bg-white text-slate-900 hover:bg-[#ccff00]/40">DAY 02 • 20 JAN (HACKATHON)</button>
+          </div>
+        </div>
+        <div id="schedule-list" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- Event Coordination Team -->
+    <section id="coordination" class="no-print py-16 border-b-2 border-slate-900 bg-white/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="font-mono text-xs font-bold text-indigo-600 uppercase tracking-widest mb-2">04 // EVENT COORDINATION</div>
+        <h2 class="text-3xl font-bold uppercase text-slate-900 mb-8">Organizing Leadership</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="brutal-card card-blue p-6">
+            <div class="font-mono text-xs font-bold text-[#2563eb]">FACULTY COORDINATOR</div>
+            <h3 class="text-xl font-bold mt-2">Dr. Mansi Verma</h3>
+            <div class="text-sm text-slate-600 mt-1">Club Coordinator • IILM University</div>
+            <div class="mt-4 pt-4 border-t border-slate-200 font-mono text-xs space-y-1 text-slate-700">
+              <div>EMAIL: mansi.verma@iilm.edu</div>
+              <div>PHONE: 8800563131</div>
+            </div>
+          </div>
+          <div class="brutal-card card-green p-6">
+            <div class="font-mono text-xs font-bold text-[#16a34a]">CONVENOR</div>
+            <h3 class="text-xl font-bold mt-2">Ayush Gupta</h3>
+            <div class="text-sm text-slate-600 mt-1">President (VERVE IILM)</div>
+            <div class="mt-4 pt-4 border-t border-slate-200 font-mono text-xs space-y-1 text-slate-700">
+              <div>EMAIL: areyushhh1@gmail.com</div>
+              <div>PHONE: 9971680698</div>
+            </div>
+          </div>
+          <div class="brutal-card card-red p-6">
+            <div class="font-mono text-xs font-bold text-[#ef4444]">CO-CONVENOR</div>
+            <h3 class="text-xl font-bold mt-2">Nilay Nayyar</h3>
+            <div class="text-sm text-slate-600 mt-1">Vice President (VERVE IILM)</div>
+            <div class="mt-4 pt-4 border-t border-slate-200 font-mono text-xs space-y-1 text-slate-700">
+              <div>EMAIL: nilay.nayyar@gmail.com</div>
+              <div>PHONE: 9871413044</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Digital Ticket Preview Section -->
+    <section id="ticket" class="py-16 border-b-2 border-slate-900 hidden">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="no-print flex items-center justify-between mb-6">
+          <div>
+            <div class="font-mono text-xs font-bold text-indigo-600 uppercase tracking-widest">VERIFIED ADMISSION PASS</div>
+            <h2 class="text-2xl font-bold uppercase text-slate-900">Holographic Digital Ticket</h2>
+          </div>
+          <button onclick="window.print()" class="brutal-btn px-4 py-2 text-xs font-mono">PRINT / SAVE PDF</button>
+        </div>
+
+        <div id="ticket-card" class="holo-ticket p-6 sm:p-8"></div>
+      </div>
+    </section>
+
+    <!-- FAQs & Campus Directions -->
+    <section id="faq" class="no-print py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-7">
+          <div class="font-mono text-xs font-bold text-indigo-600 uppercase tracking-widest mb-2">05 // VISITOR INTEL</div>
+          <h2 class="text-3xl font-bold uppercase text-slate-900 mb-6">Frequently Asked Questions</h2>
+          <div class="space-y-3" id="faq-list">
+            <details class="bg-white border-2 border-slate-900 p-4" open>
+              <summary class="font-bold cursor-pointer">How do I receive my SYNAPSE '27 digital pass?</summary>
+              <p class="text-sm text-slate-600 mt-2">Immediately after registration and payment confirmation, your digital ticket with a unique QR code is displayed on screen and emailed to you.</p>
+            </details>
+            <details class="bg-white border-2 border-slate-900 p-4">
+              <summary class="font-bold cursor-pointer">What is required for external college participant gate clearance?</summary>
+              <p class="text-sm text-slate-600 mt-2">All visiting students must pre-register online and carry a valid College ID card along with this QR pass for main-gate visitor pass clearance.</p>
+            </details>
+            <details class="bg-white border-2 border-slate-900 p-4">
+              <summary class="font-bold cursor-pointer">What facilities are available on campus during the fest?</summary>
+              <p class="text-sm text-slate-600 mt-2">High-speed campus Wi-Fi, uninterrupted power backup, daytime Computer Lab &amp; Robotics Arena access, catering services, and hostel/guesthouse accommodation for outstation teams.</p>
+            </details>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="brutal-card card-green p-6 border-t-4 border-t-[#16a34a]">
+            <div class="font-mono text-xs font-bold text-[#16a34a]">CAMPUS VENUES &amp; DIRECTIONS</div>
+            <h3 class="text-xl font-bold mt-2">IILM University, Gurugram</h3>
+            <p class="text-sm text-slate-600 mt-2">1, Knowledge Center, Golf Course Road, Sector 53, Gurugram, Haryana 122003</p>
+            <div class="mt-4 font-mono text-xs space-y-1.5 text-slate-800">
+              <div>• Nearest Metro: Sector 53-54 Rapid Metro (400m walk)</div>
+              <div>• Auditorium: Opening, Tech Quiz, Workshops, Pitching, JAM</div>
+              <div>• New Building Classes: Prompt Wars, CTF, UI/UX, 6-Hr Hackathon</div>
+              <div>• Lawn Area &amp; Café 3: Tech Expo, Treasure Hunt, Pictionary, Logo Quiz</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="no-print border-t-2 border-slate-900 bg-white py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-700">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex gap-1">
+          <span class="w-2.5 h-2.5 bg-[#ef4444] border border-slate-900"></span>
+          <span class="w-2.5 h-2.5 bg-[#2563eb] border border-slate-900"></span>
+          <span class="w-2.5 h-2.5 bg-[#16a34a] border border-slate-900"></span>
+          <span class="w-2.5 h-2.5 bg-[#ccff00] border border-slate-900"></span>
+        </span>
+        <strong class="text-slate-900">SYNAPSE '27</strong> • Initiated by <span class="text-[#2563eb] font-bold">VERVE Club, IILM University</span>
+      </div>
+      <div>
+        Site by <span class="bg-[#ccff00] px-1.5 py-0.5 border border-slate-900 text-slate-900 font-bold">Mayank</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Registration Modal -->
+  <div id="register-modal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xl bg-white border-2 border-slate-900 shadow-[8px_8px_0_#4f46e5] max-h-[92vh] overflow-y-auto p-6">
+      <div class="flex items-center justify-between pb-4 border-b-2 border-slate-200">
+        <div>
+          <div class="font-mono text-xs font-bold text-indigo-600">STEP 01 // STUDENT REGISTRATION</div>
+          <h3 class="text-xl font-bold uppercase text-slate-900">SYNAPSE '27 Pass</h3>
+        </div>
+        <button id="close-register-modal" aria-label="Close" class="font-mono font-bold text-base px-2.5 py-0.5 border-2 border-slate-900 hover:bg-red-500 hover:text-white transition-colors">✕</button>
+      </div>
+
+      <form id="register-form" class="mt-5 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-mono text-xs font-bold text-slate-600 mb-1">FULL NAME *</label>
+            <input name="fullName" required minlength="2" placeholder="Aarav Sharma" class="w-full px-3 py-2 bg-slate-50 border-2 border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block font-mono text-xs font-bold text-slate-600 mb-1">STUDENT EMAIL *</label>
+            <input name="email" type="email" required placeholder="aarav@iilm.edu" class="w-full px-3 py-2 bg-slate-50 border-2 border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-mono text-xs font-bold text-slate-600 mb-1">PHONE NUMBER *</label>
+            <input name="phone" required placeholder="+91 9876543210" class="w-full px-3 py-2 bg-slate-50 border-2 border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block font-mono text-xs font-bold text-slate-600 mb-1">COLLEGE / UNIVERSITY *</label>
+            <input name="college" required placeholder="IILM University, Gurugram" class="w-full px-3 py-2 bg-slate-50 border-2 border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-mono text-xs font-bold text-slate-600 mb-1">ROLL NO. / STUDENT ID</label>
+            <input name="studentId" placeholder="IILM2027-042" class="w-full px-3 py-2 bg-slate-50 border-2 border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block font-mono text-xs font-bold text-slate-600 mb-1">PARTICIPANT ROLE *</label>
+            <select name="role" class="w-full px-3 py-2 bg-slate-50 border-2 border-slate-300 focus:border-indigo-600 outline-none text-sm">
+              <option value="Hacker">Hacker</option>
+              <option value="Roboticist">Roboticist</option>
+              <option value="Pitcher">Pitcher</option>
+              <option value="Attendee">Attendee</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono text-xs font-bold text-slate-600 mb-1">SELECTED EVENT / PASS *</label>
+          <select id="reg-event-select" name="eventId" class="w-full px-3 py-2 bg-slate-50 border-2 border-slate-300 focus:border-indigo-600 outline-none text-sm"></select>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-mono text-xs font-bold text-slate-600 mb-1">TEAM NAME (IF APPLICABLE)</label>
+            <input name="teamName" placeholder="NullPointers" class="w-full px-3 py-2 bg-slate-50 border-2 border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block font-mono text-xs font-bold text-slate-600 mb-1">SQUAD MEMBERS (COMMA-SEPARATED)</label>
+            <input name="teamMembers" placeholder="Riya Verma, Kabir Singh" class="w-full px-3 py-2 bg-slate-50 border-2 border-slate-300 focus:border-indigo-600 outline-none text-sm" />
+          </div>
+        </div>
+
+        <div class="p-4 bg-slate-50 border-2 border-slate-900 space-y-3">
+          <div class="font-mono text-xs font-bold text-[#16a34a] uppercase">ACCOMMODATION &amp; FOOD ARRANGEMENT (OPTIONAL)</div>
+          <div class="grid sm:grid-cols-2 gap-3 items-center">
+            <div>
+              <label class="block font-mono text-[11px] font-bold text-slate-600 mb-1">STAY (₹400 / NIGHT)</label>
+              <select id="reg-stay-nights" name="stayNights" class="w-full px-3 py-2 bg-white border-2 border-slate-300 focus:border-[#16a34a] outline-none text-xs font-mono">
+                <option value="0">No Stay (₹0)</option>
+                <option value="1">1 Night Stay (₹400)</option>
+                <option value="2">2 Nights Stay (₹800)</option>
+              </select>
+            </div>
+            <div class="space-y-2 pt-1 font-mono text-xs">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input id="reg-snack-bf" name="snackBreakfast" type="checkbox" class="w-4 h-4 accent-[#16a34a]" />
+                <span>Snack &amp; Breakfast <strong class="text-[#2563eb]">(+₹50)</strong></span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input id="reg-lunch-dinner" name="lunchDinner" type="checkbox" class="w-4 h-4 accent-[#16a34a]" />
+                <span>Lunch &amp; Dinner <strong class="text-[#ef4444]">(+₹88)</strong></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 bg-[#ccff00]/35 border-2 border-slate-900 flex items-center justify-between">
+          <div>
+            <div class="font-mono text-xs font-bold text-slate-700">CALCULATED TOTAL FEE</div>
+            <div id="reg-fee-display" class="text-2xl font-bold text-slate-900">₹0</div>
+          </div>
+          <button type="submit" class="brutal-btn px-5 py-3 text-xs font-mono">PROCEED TO PAYMENT →</button>
+        </div>
+
+        <div id="reg-error" class="hidden p-3 bg-red-50 border-2 border-red-600 text-red-700 font-mono text-xs"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div id="payment-modal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white border-2 border-slate-900 shadow-[8px_8px_0_#0d9488] p-6">
+      <div class="flex items-center justify-between pb-4 border-b-2 border-slate-200">
+        <div>
+          <div class="font-mono text-xs font-bold text-teal-700">STEP 02 // CHECKOUT ENGINE</div>
+          <h3 class="text-xl font-bold uppercase text-slate-900">Confirm Payment</h3>
+        </div>
+        <button id="close-payment-modal" aria-label="Close" class="font-mono font-bold text-base px-2.5 py-0.5 border-2 border-slate-900 hover:bg-red-500 hover:text-white transition-colors">✕</button>
+      </div>
+
+      <div class="mt-4 p-4 bg-slate-50 border-2 border-slate-200 font-mono text-xs space-y-1.5">
+        <div class="flex justify-between"><span class="text-slate-500">TICKET ID:</span><span id="pay-ticket-id" class="text-indigo-700 font-bold"></span></div>
+        <div class="flex justify-between"><span class="text-slate-500">PAYMENT ID:</span><span id="pay-payment-id" class="text-slate-900"></span></div>
+        <div class="flex justify-between"><span class="text-slate-500">AMOUNT DUE:</span><span id="pay-amount" class="text-lg font-bold text-slate-900"></span></div>
+      </div>
+
+      <div id="pay-method-tabs" class="mt-4 grid grid-cols-3 gap-2 font-mono text-xs">
+        <button type="button" data-method="UPI" class="pay-tab py-2 border-2 border-slate-900 bg-indigo-600 text-white font-bold">UPI</button>
+        <button type="button" data-method="CARD" class="pay-tab py-2 border-2 border-slate-900 bg-white text-slate-900">CARD</button>
+        <button type="button" data-method="NETBANKING" class="pay-tab py-2 border-2 border-slate-900 bg-white text-slate-900">NETBANKING</button>
+      </div>
+
+      <div id="pay-simulator-box" class="mt-4 p-4 bg-slate-50 border-2 border-slate-200 text-xs font-mono text-slate-700">
+        <div id="pay-method-desc">Instant UPI Intent / VPA: <span class="text-indigo-700 font-bold">synapse2027@iilm</span></div>
+        <input id="pay-tx-ref" placeholder="Optional UTR / Reference (auto-generated if blank)" class="mt-3 w-full px-3 py-2 bg-white border-2 border-slate-300 outline-none text-xs" />
+      </div>
+
+      <button id="confirm-payment-btn" class="mt-5 w-full brutal-btn py-3 text-xs font-mono">
+        AUTHORIZE &amp; GENERATE TICKET
+      </button>
+      <div id="pay-error" class="hidden mt-3 p-3 bg-red-50 border-2 border-red-600 text-red-700 font-mono text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Ticket Lookup Modal -->
+  <div id="lookup-modal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white border-2 border-slate-900 shadow-[6px_6px_0_#0f172a] p-6">
+      <div class="flex items-center justify-between pb-3 border-b-2 border-slate-200">
+        <h3 class="font-bold uppercase">Retrieve Digital Pass</h3>
+        <button id="close-lookup-modal" aria-label="Close" class="font-mono font-bold text-base px-2.5 py-0.5 border-2 border-slate-900 hover:bg-red-500 hover:text-white transition-colors">✕</button>
+      </div>
+      <form id="lookup-form" class="mt-4 space-y-3">
+        <input id="lookup-ticket-input" required placeholder="Enter Ticket ID (e.g. SYN27-8F29A1B4)" class="w-full px-3 py-2.5 bg-slate-50 border-2 border-slate-300 focus:border-indigo-600 outline-none font-mono text-sm uppercase" />
+        <button type="submit" class="w-full brutal-btn py-2.5 text-xs font-mono">LOAD PASS</button>
+        <div id="lookup-error" class="hidden text-xs font-mono text-red-600"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/cartoons.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
