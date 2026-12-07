@@ -44,6 +44,7 @@
         <span class="font-bold uppercase text-slate-900">Organizer Admin Console</span>
       </div>
       <div class="flex items-center gap-3 font-mono text-xs">
+        <span id="db-badge" class="hidden sm:inline-block px-2.5 py-1 bg-slate-100 border border-slate-900 text-[10px]">DB: CHECKING...</span>
         <button id="refresh-btn" class="brutal-btn px-3 py-1.5">REFRESH</button>
         <button id="lock-btn" class="brutal-btn-outline px-3 py-1.5">LOCK</button>
         <a href="/" class="text-slate-600 hover:text-slate-900 font-bold">← PORTAL</a>
@@ -78,7 +79,15 @@
       <div id="track-breakdown" class="flex flex-wrap gap-3 font-mono text-xs"></div>
     </section>
 
+    <!-- Admin View Tabs -->
     <section class="space-y-4">
+      <div class="flex flex-wrap gap-2 font-mono text-xs">
+        <button data-admin-tab="registrations" class="admin-tab px-4 py-2 border-2 border-slate-900 bg-[#ccff00] text-slate-900 font-bold">REGISTRATIONS (MONGODB)</button>
+        <button data-admin-tab="roster" class="admin-tab px-4 py-2 border-2 border-slate-900 bg-white text-slate-900">MINIMAL ROSTER (POSTGRESQL)</button>
+        <button data-admin-tab="audit" class="admin-tab px-4 py-2 border-2 border-slate-900 bg-white text-slate-900">AUDIT LOGS (MONGODB)</button>
+      </div>
+
+      <div id="tab-registrations" class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap gap-2">
           <input id="filter-q" type="search" placeholder="Search ticket, name, email, college..." class="px-3 py-2 bg-white border-2 border-slate-900 font-mono text-xs w-64 outline-none" />
@@ -116,6 +125,46 @@
           <tbody id="registrations-tbody" class="divide-y divide-slate-200"></tbody>
         </table>
       </div>
+      </div>
+
+      <!-- PostgreSQL Minimal Roster Panel -->
+      <div id="tab-roster" class="hidden space-y-3">
+        <div class="p-3 bg-blue-50 border-2 border-slate-900 font-mono text-xs text-slate-800">
+          PostgreSQL stores <strong>ONLY</strong> 4 fields per candidate: <code>name</code>, <code>registration_date</code>, <code>contact</code>, <code>college_or_university</code>.
+        </div>
+        <div class="overflow-x-auto border-2 border-slate-900 bg-white shadow-[4px_4px_0_#2563eb]">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-100 font-mono text-slate-700 border-b-2 border-slate-900">
+              <tr>
+                <th class="p-3">ID</th>
+                <th class="p-3">NAME</th>
+                <th class="p-3">REGISTRATION DATE</th>
+                <th class="p-3">CONTACT</th>
+                <th class="p-3">COLLEGE / UNIVERSITY</th>
+              </tr>
+            </thead>
+            <tbody id="roster-tbody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MongoDB Audit Logs Panel -->
+      <div id="tab-audit" class="hidden space-y-3">
+        <div class="overflow-x-auto border-2 border-slate-900 bg-white shadow-[4px_4px_0_#16a34a]">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-100 font-mono text-slate-700 border-b-2 border-slate-900">
+              <tr>
+                <th class="p-3">IST TIME</th>
+                <th class="p-3">ACTION</th>
+                <th class="p-3">ACTOR (MASKED)</th>
+                <th class="p-3">TARGET ID</th>
+                <th class="p-3">DETAILS</th>
+              </tr>
+            </thead>
+            <tbody id="audit-tbody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -151,10 +200,21 @@
         if (track) qs.set('track', track);
         if (status) qs.set('status', status);
 
-        const [statsRes, regsRes] = await Promise.all([
+        const [statsRes, regsRes, rosterRes, auditRes, healthRes] = await Promise.all([
           fetch('/api/admin/stats', { credentials: 'same-origin' }),
-          fetch(`/api/admin/registrations?${qs.toString()}`, { credentials: 'same-origin' })
+          fetch(`/api/admin/registrations?${qs.toString()}`, { credentials: 'same-origin' }),
+          fetch('/api/admin/roster', { credentials: 'same-origin' }),
+          fetch('/api/admin/audit', { credentials: 'same-origin' }),
+          fetch('/api/health')
         ]);
+
+        if (healthRes.ok) {
+          const h = await healthRes.json();
+          const badge = document.getElementById('db-badge');
+          if (badge && h.databases) {
+            badge.textContent = `MONGO: ${h.databases.mongodb.driver} | PG: ${h.databases.postgresql.driver}`;
+          }
+        }
 
         if (statsRes.status === 401 || regsRes.status === 401) {
           showLock();
@@ -164,6 +224,8 @@
 
         const stats = await statsRes.json();
         const regs = await regsRes.json();
+        const roster = rosterRes.ok ? await rosterRes.json() : { roster: [] };
+        const audit = auditRes.ok ? await auditRes.json() : { logs: [] };
 
         if (!statsRes.ok || !regsRes.ok) {
           errBox.textContent = stats.error || regs.error || 'Failed to load admin data.';
@@ -212,6 +274,32 @@
             </td>
           </tr>
         `).join('');
+
+        const rosterBody = document.getElementById('roster-tbody');
+        rosterBody.innerHTML = roster.roster && roster.roster.length
+          ? roster.roster.map((row) => `
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-mono font-bold">#${esc(row.id)}</td>
+              <td class="p-3 font-bold">${esc(row.name)}</td>
+              <td class="p-3 font-mono">${esc(row.registration_date)}</td>
+              <td class="p-3 font-mono">${esc(row.contact)}</td>
+              <td class="p-3">${esc(row.college_or_university)}</td>
+            </tr>
+          `).join('')
+          : '<tr><td colspan="5" class="p-6 text-center font-mono text-slate-500">No PostgreSQL roster entries yet.</td></tr>';
+
+        const auditBody = document.getElementById('audit-tbody');
+        auditBody.innerHTML = audit.logs && audit.logs.length
+          ? audit.logs.map((l) => `
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-mono">${esc(l.istTime || l.createdAt)}</td>
+              <td class="p-3 font-mono font-bold text-indigo-700">${esc(l.action)}</td>
+              <td class="p-3 font-mono">${esc(l.actor)}</td>
+              <td class="p-3 font-mono">${esc(l.targetId || '-')}</td>
+              <td class="p-3 font-mono text-[11px] text-slate-600">${esc(JSON.stringify(l.details || {}))}</td>
+            </tr>
+          `).join('')
+          : '<tr><td colspan="5" class="p-6 text-center font-mono text-slate-500">No audit logs recorded yet.</td></tr>';
       } catch {
         errBox.textContent = 'Network error loading admin data.';
         errBox.classList.remove('hidden');
@@ -246,6 +334,22 @@
           err.textContent = 'Cannot reach server. Ensure node server.js is running.';
           err.classList.remove('hidden');
         }
+      });
+
+      document.querySelectorAll('.admin-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-admin-tab');
+          document.querySelectorAll('.admin-tab').forEach((b) => {
+            b.classList.remove('bg-[#ccff00]', 'font-bold');
+            b.classList.add('bg-white');
+          });
+          btn.classList.remove('bg-white');
+          btn.classList.add('bg-[#ccff00]', 'font-bold');
+
+          ['registrations', 'roster', 'audit'].forEach((id) => {
+            document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== target);
+          });
+        });
       });
 
       document.getElementById('lock-btn').addEventListener('click', async () => {
