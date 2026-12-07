@@ -227,6 +227,10 @@ app.get('/api/health', async (_req, res, next) => {
         mongodb: mongoStatus,
         postgresql: pgStatus
       },
+      email: {
+        configured: Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS),
+        mode: process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS ? 'smtp' : 'ethereal-dev'
+      },
       flags: {
         registrationOpen: REGISTRATION_OPEN,
         paymentsEnabled: PAYMENTS_ENABLED

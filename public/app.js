@@ -417,7 +417,7 @@ function renderTicketCard(ticket, emailInfo = {}) {
     </div>
     <div class="relative z-10 mt-4 pt-3 border-t border-slate-300 font-mono text-[11px] text-slate-600 flex justify-between">
       <span>Initiated by VERVE Club, IILM University</span>
-      <span>Website by Mayank Jhajharia &amp; Divjot Singh</span>
+      <span>19–20 Jan 2027 • Gurugram</span>
     </div>
   `;
   section.classList.remove('hidden');

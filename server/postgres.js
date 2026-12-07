@@ -6,10 +6,17 @@ const { Pool } = require('pg');
 const { DatabaseSync } = require('node:sqlite');
 
 let pgPool = null;
+let supabaseReady = false;
 let fallbackDb = null;
 
 function getFallbackPath() {
   return process.env.PG_FALLBACK_PATH || path.join(__dirname, '..', 'data', 'pg-roster.db');
+}
+
+function getSupabaseConfig() {
+  const url = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
+  const key = process.env.SUPABASE_SECRET_KEY || '';
+  return url && key ? { url, key } : null;
 }
 
 function getFallbackDb() {
@@ -44,11 +51,13 @@ function getFallbackDb() {
 async function initPostgres() {
   const connStr = process.env.DATABASE_URL;
   if (connStr) {
+    const isLocal = connStr.includes('localhost') || connStr.includes('127.0.0.1');
     pgPool = new Pool({
       connectionString: connStr,
+      ssl: isLocal ? false : { rejectUnauthorized: false },
       max: Number(process.env.PG_MAX_POOL || 10),
       idleTimeoutMillis: 30000,
-      connectionTimeoutMillis: 4000
+      connectionTimeoutMillis: 5000
     });
     await pgPool.query(`
       CREATE TABLE IF NOT EXISTS schema_migrations (
@@ -65,6 +74,24 @@ async function initPostgres() {
       INSERT INTO schema_migrations (version) VALUES (1) ON CONFLICT (version) DO NOTHING;
     `);
     return { mode: 'postgresql' };
+  }
+
+  const sb = getSupabaseConfig();
+  if (sb && process.env.PG_FALLBACK_PATH !== ':memory:') {
+    try {
+      const res = await fetch(`${sb.url}/rest/v1/candidate_roster?select=id&limit=1`, {
+        headers: {
+          apikey: sb.key,
+          Authorization: `Bearer ${sb.key}`
+        }
+      });
+      if (res.ok) {
+        supabaseReady = true;
+        return { mode: 'supabase-postgresql' };
+      }
+    } catch {
+      // fall through to local fallback
+    }
   }
 
   getFallbackDb();
@@ -84,6 +111,29 @@ async function insertCandidateRoster({ name, registrationDate, contact, collegeO
       [name, isoDate, contact, collegeOrUniversity]
     );
     return res.rows[0];
+  }
+
+  if (supabaseReady) {
+    const sb = getSupabaseConfig();
+    const res = await fetch(`${sb.url}/rest/v1/candidate_roster`, {
+      method: 'POST',
+      headers: {
+        apikey: sb.key,
+        Authorization: `Bearer ${sb.key}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=representation'
+      },
+      body: JSON.stringify({
+        name,
+        registration_date: isoDate,
+        contact,
+        college_or_university: collegeOrUniversity
+      })
+    });
+    if (res.ok) {
+      const rows = await res.json();
+      return rows[0];
+    }
   }
 
   const db = getFallbackDb();
@@ -114,6 +164,22 @@ async function listCandidateRoster(limit = 200) {
     return res.rows;
   }
 
+  if (supabaseReady) {
+    const sb = getSupabaseConfig();
+    const res = await fetch(
+      `${sb.url}/rest/v1/candidate_roster?select=id,name,registration_date,contact,college_or_university&order=id.desc&limit=${safeLimit}`,
+      {
+        headers: {
+          apikey: sb.key,
+          Authorization: `Bearer ${sb.key}`
+        }
+      }
+    );
+    if (res.ok) {
+      return res.json();
+    }
+  }
+
   const db = getFallbackDb();
   return db
     .prepare(
@@ -130,6 +196,15 @@ async function pingPostgres() {
     await pgPool.query('SELECT 1');
     return { status: 'connected', driver: 'postgresql' };
   }
+  if (supabaseReady) {
+    const sb = getSupabaseConfig();
+    const res = await fetch(`${sb.url}/rest/v1/candidate_roster?select=id&limit=1`, {
+      headers: { apikey: sb.key, Authorization: `Bearer ${sb.key}` }
+    });
+    if (res.ok) {
+      return { status: 'connected', driver: 'supabase-postgresql' };
+    }
+  }
   getFallbackDb().prepare('SELECT 1').get();
   return { status: 'connected', driver: 'postgresql-local-roster' };
 }
@@ -139,6 +214,7 @@ async function closePostgres() {
     await pgPool.end();
     pgPool = null;
   }
+  supabaseReady = false;
   if (fallbackDb) {
     fallbackDb.close();
     fallbackDb = null;
