@@ -3,6 +3,75 @@
 // Custom SVG Cartoons & Mascots designed for SYNAPSE '27 — VERVE Club, IILM University
 
 const CARTOONS = {
+  hackerCoder: `
+    <svg viewBox="0 0 280 210" class="w-64 h-48 mx-auto select-none" aria-label="Animated Hacker Coding">
+      <!-- Floating Cyber Sparks & Code Chips -->
+      <g class="hacker-float-1 font-mono" font-family="JetBrains Mono, monospace" font-weight="bold" font-size="11">
+        <rect x="18" y="34" width="44" height="20" rx="3" fill="#0f172a" stroke="#ccff00" stroke-width="2"/>
+        <text x="40" y="48" text-anchor="middle" fill="#ccff00">&lt;/&gt;</text>
+      </g>
+      <g class="hacker-float-2 font-mono" font-family="JetBrains Mono, monospace" font-weight="bold" font-size="11">
+        <rect x="216" y="28" width="48" height="20" rx="3" fill="#2563eb" stroke="#0f172a" stroke-width="2"/>
+        <text x="240" y="42" text-anchor="middle" fill="#ffffff">0x27</text>
+      </g>
+      <g class="hacker-float-3 font-mono" font-family="JetBrains Mono, monospace" font-weight="bold" font-size="10">
+        <rect x="220" y="96" width="46" height="18" rx="3" fill="#ef4444" stroke="#0f172a" stroke-width="2"/>
+        <text x="243" y="108" text-anchor="middle" fill="#ffffff">ROOT</text>
+      </g>
+      <circle cx="34" cy="96" r="5" fill="#16a34a" stroke="#0f172a" stroke-width="2" class="live-dot"/>
+
+      <!-- Dual Holographic Side Screens -->
+      <rect x="34" y="64" width="42" height="54" rx="4" fill="#0f172a" stroke="#2563eb" stroke-width="2.5" opacity="0.92"/>
+      <line x1="40" y1="74" x2="68" y2="74" stroke="#ccff00" stroke-width="2.5"/>
+      <line x1="40" y1="82" x2="62" y2="82" stroke="#22c55e" stroke-width="2"/>
+      <line x1="40" y1="90" x2="70" y2="90" stroke="#38bdf8" stroke-width="2"/>
+      <line x1="40" y1="98" x2="56" y2="98" stroke="#ef4444" stroke-width="2"/>
+      <line x1="40" y1="106" x2="66" y2="106" stroke="#ccff00" stroke-width="2"/>
+
+      <rect x="204" y="58" width="42" height="54" rx="4" fill="#0f172a" stroke="#16a34a" stroke-width="2.5" opacity="0.92"/>
+      <polyline points="210,96 218,86 226,91 236,72 242,76" fill="none" stroke="#ccff00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="210" y1="68" x2="236" y2="68" stroke="#22c55e" stroke-width="2"/>
+
+      <!-- Hoodie & Head -->
+      <path d="M 88 134 C 88 84, 98 30, 140 30 C 182 30, 192 84, 192 134 Z" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>
+      <path d="M 102 122 C 102 82, 110 46, 140 46 C 170 46, 178 82, 178 122 Z" fill="#0f172a"/>
+
+      <!-- Cyber Headphones -->
+      <rect x="82" y="68" width="12" height="28" rx="4" fill="#ef4444" stroke="#0f172a" stroke-width="3"/>
+      <rect x="186" y="68" width="12" height="28" rx="4" fill="#ef4444" stroke="#0f172a" stroke-width="3"/>
+
+      <!-- Face Shadow & Neon Visor -->
+      <rect x="112" y="68" width="56" height="22" rx="6" fill="#111827" stroke="#ccff00" stroke-width="2.5"/>
+      <g class="hacker-visor-scan">
+        <rect x="118" y="74" width="18" height="4" rx="1" fill="#ccff00"/>
+        <rect x="140" y="74" width="22" height="4" rx="1" fill="#22c55e"/>
+        <rect x="118" y="81" width="28" height="3" rx="1" fill="#38bdf8"/>
+        <rect x="150" y="81" width="12" height="3" rx="1" fill="#ef4444"/>
+      </g>
+
+      <!-- Shoulders / Hoodie Torso -->
+      <path d="M 68 176 Q 76 126 140 126 Q 204 126 212 176 Z" fill="#2563eb" stroke="#0f172a" stroke-width="4"/>
+      <line x1="126" y1="128" x2="122" y2="152" stroke="#ccff00" stroke-width="3" stroke-linecap="round"/>
+      <line x1="154" y1="128" x2="158" y2="152" stroke="#ccff00" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Desk -->
+      <rect x="44" y="176" width="192" height="12" rx="3" fill="#0f172a"/>
+
+      <!-- Glowing Laptop / Cyberdeck -->
+      <polygon points="84,176 94,142 186,142 196,176" fill="#1e293b" stroke="#0f172a" stroke-width="3.5"/>
+      <rect x="98" y="146" width="84" height="24" rx="2" fill="#0f172a" stroke="#ccff00" stroke-width="1.8"/>
+      <text x="140" y="162" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="bold" font-size="11" fill="#ccff00" class="hacker-screen-pulse">SYNAPSE_27</text>
+
+      <!-- Animated Typing Hands -->
+      <g class="hacker-hand-left">
+        <rect x="92" y="166" width="24" height="14" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+      </g>
+      <g class="hacker-hand-right">
+        <rect x="164" y="166" width="24" height="14" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+      </g>
+    </svg>
+  `,
+
   synapBot: `
     <svg viewBox="0 0 220 200" class="w-44 h-40 mx-auto cartoon-float select-none" aria-label="SYNAP-BOT Mascot">
       <!-- Antenna -->
@@ -102,7 +171,7 @@ const CARTOONS = {
 
 function mountCartoons() {
   const heroSlot = document.getElementById('cartoon-hero-mascot');
-  if (heroSlot) heroSlot.innerHTML = CARTOONS.synapBot;
+  if (heroSlot) heroSlot.innerHTML = CARTOONS.hackerCoder;
 
   const day1Slot = document.getElementById('cartoon-day1');
   if (day1Slot) day1Slot.innerHTML = CARTOONS.coderFox;

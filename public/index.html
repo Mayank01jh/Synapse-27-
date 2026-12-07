@@ -11,6 +11,50 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body class="min-h-screen flex flex-col bg-[#f8fafc] text-slate-900">
+  <!-- Full-Screen Hacker Intro Overlay -->
+  <div id="hacker-intro-overlay" class="no-print fixed inset-0 z-[100] bg-[#070b14] text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6 overflow-hidden">
+    <canvas id="intro-matrix-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-35" aria-hidden="true"></canvas>
+    <div class="intro-scanlines" aria-hidden="true"></div>
+
+    <div class="relative z-10 w-full max-w-2xl flex flex-col items-center gap-5">
+      <div class="w-full flex items-center justify-between gap-3 font-mono text-xs">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#ccff00] text-slate-900 border-2 border-slate-900 font-bold">
+          <span class="w-2.5 h-2.5 bg-[#ef4444] inline-block live-dot"></span>
+          <span>BREACH // SYNAPSE_27_MAINFRAME</span>
+        </div>
+        <button
+          id="skip-intro-btn"
+          type="button"
+          class="px-3 py-1 bg-slate-900 text-[#ccff00] border-2 border-[#ccff00] hover:bg-[#ccff00] hover:text-slate-900 font-bold transition cursor-pointer"
+        >
+          SKIP INTRO [ESC] →
+        </button>
+      </div>
+
+      <div class="w-full bg-[#0c1222] border-2 border-[#ccff00] shadow-[8px_8px_0_#2563eb,8px_8px_0_2px_#ccff00] p-5 sm:p-7 space-y-5">
+        <div class="grid sm:grid-cols-12 gap-5 items-center">
+          <div id="intro-hacker-stage" class="sm:col-span-5 flex justify-center"></div>
+          <div class="sm:col-span-7 font-mono text-xs space-y-2">
+            <div class="text-[#ccff00] font-bold tracking-wider uppercase">
+              &gt; INITIALIZING VERVE_PROTOCOL_v2.7
+            </div>
+            <div id="intro-console-lines" class="space-y-1.5 text-emerald-400 min-h-[116px]"></div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between font-mono text-xs">
+            <span id="intro-status-text" class="text-sky-400 font-bold">DECRYPTING FESTIVAL PAYLOAD...</span>
+            <span id="intro-progress-pct" class="text-[#ccff00] font-bold tabular-nums">0%</span>
+          </div>
+          <div class="w-full h-4 bg-slate-950 border-2 border-[#ccff00] p-0.5">
+            <div id="intro-progress-bar" class="h-full bg-[#ccff00] transition-all duration-100" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Top Telemetry Ticker -->
   <div class="no-print bg-white text-slate-900 font-mono text-xs font-bold py-1.5 overflow-hidden border-b-2 border-slate-900">
     <div class="marquee-track items-center">
@@ -60,8 +104,9 @@
 
   <main class="flex-1">
     <!-- Hero & Kinetic Broadsheet -->
-    <section class="no-print relative border-b-2 border-slate-900 overflow-hidden bg-white/60">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
+    <section id="hero-section" class="no-print relative border-b-2 border-slate-900 overflow-hidden bg-white/70">
+      <canvas id="hero-matrix-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-25 z-0" aria-hidden="true"></canvas>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 grid lg:grid-cols-12 gap-10 items-center relative z-10">
         <div class="lg:col-span-7 relative z-10">
           <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 bg-[#ccff00] border-2 border-slate-900 font-mono text-xs font-bold text-slate-900 mb-6">
             <span class="w-2.5 h-2.5 bg-red-600 inline-block live-dot"></span>
@@ -70,7 +115,7 @@
             <span class="text-blue-700">VERVE CLUB • IILM UNIVERSITY</span>
           </div>
           <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[0.95] uppercase text-slate-900">
-            SYNAPSE '27<br />
+            <span id="hero-glitch-title" class="glitch-title">SYNAPSE '27</span><br />
             <span class="bg-[#ccff00] px-2 border-2 border-slate-900 inline-block my-1">INNOVATE.</span>
             <span class="text-[#2563eb]">BUILD.</span><br />
             <span class="text-[#ef4444]">COMPETE.</span>
@@ -104,48 +149,58 @@
         </div>
 
         <div class="lg:col-span-5 relative flex flex-col items-center justify-center gap-4">
-          <div id="cartoon-hero-mascot" class="w-full flex justify-center -mb-6 relative z-10"></div>
-          <div class="w-full max-w-md border-2 border-slate-900 bg-white shadow-[8px_8px_0_#ccff00,8px_8px_0_2px_#0f172a] p-6 sm:p-8 space-y-5 relative z-20">
+          <div id="cartoon-hero-mascot" class="w-full flex justify-center -mb-5 relative z-10"></div>
+
+          <!-- Live Hacking Terminal -->
+          <div id="hacker-terminal-card" class="hacker-terminal w-full max-w-md relative z-20">
+            <div class="flex items-center justify-between px-3.5 py-2 bg-slate-900 border-b-2 border-slate-800 font-mono text-[11px]">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#ef4444] inline-block"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#ccff00] inline-block"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#16a34a] inline-block"></span>
+                <span class="ml-2 text-[#ccff00] font-bold">root@synapse27:~#</span>
+              </div>
+              <button
+                id="overclock-btn"
+                type="button"
+                class="px-2 py-0.5 bg-[#ccff00] text-slate-900 font-bold border border-slate-900 hover:bg-white transition cursor-pointer"
+              >
+                ⚡ OVERCLOCK
+              </button>
+            </div>
+            <div id="hacker-terminal-output" class="p-4 font-mono text-xs leading-relaxed h-44 overflow-hidden text-emerald-400 space-y-1">
+              <div><span class="text-[#ccff00]">$</span> initializing cyberdeck...<span class="icon-cursor-blink inline-block w-2 h-3.5 bg-[#ccff00] align-middle ml-1"></span></div>
+            </div>
+          </div>
+
+          <!-- Compact Live Countdown -->
+          <div class="w-full max-w-md border-2 border-slate-900 bg-white shadow-[6px_6px_0_#2563eb,6px_6px_0_2px_#0f172a] p-4 space-y-3 relative z-20">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-xs font-bold text-slate-900 bg-[#ccff00] px-2.5 py-1 border border-slate-900">
-                LIVE COUNTDOWN
+              <span class="font-mono text-[11px] font-bold text-slate-900 bg-[#ccff00] px-2 py-0.5 border border-slate-900">
+                DOORS OPEN IN
               </span>
-              <span class="font-mono text-xs font-bold text-[#ef4444]">
+              <span class="font-mono text-[11px] font-bold text-[#ef4444]">
                 19 JAN 2027 • 08:00 IST
               </span>
             </div>
 
-            <div>
-              <h2 class="text-2xl font-bold uppercase tracking-tight text-slate-900">
-                Doors Open In
-              </h2>
-              <p class="font-mono text-xs text-slate-600 mt-1">
-                IILM University, Gurugram — VERVE Club
-              </p>
-            </div>
-
-            <div class="grid grid-cols-4 gap-2.5 text-center">
-              <div class="p-3 bg-blue-50 border-2 border-slate-900">
-                <div id="cd-days" class="font-mono text-2xl sm:text-3xl font-bold text-[#2563eb] tabular-nums">00</div>
-                <div class="font-mono text-[10px] font-bold text-slate-700 mt-1">DAYS</div>
+            <div class="grid grid-cols-4 gap-2 text-center">
+              <div class="p-2 bg-blue-50 border-2 border-slate-900">
+                <div id="cd-days" class="font-mono text-xl sm:text-2xl font-bold text-[#2563eb] tabular-nums">00</div>
+                <div class="font-mono text-[10px] font-bold text-slate-700">DAYS</div>
               </div>
-              <div class="p-3 bg-red-50 border-2 border-slate-900">
-                <div id="cd-hours" class="font-mono text-2xl sm:text-3xl font-bold text-[#ef4444] tabular-nums">00</div>
-                <div class="font-mono text-[10px] font-bold text-slate-700 mt-1">HRS</div>
+              <div class="p-2 bg-red-50 border-2 border-slate-900">
+                <div id="cd-hours" class="font-mono text-xl sm:text-2xl font-bold text-[#ef4444] tabular-nums">00</div>
+                <div class="font-mono text-[10px] font-bold text-slate-700">HRS</div>
               </div>
-              <div class="p-3 bg-green-50 border-2 border-slate-900">
-                <div id="cd-mins" class="font-mono text-2xl sm:text-3xl font-bold text-[#16a34a] tabular-nums">00</div>
-                <div class="font-mono text-[10px] font-bold text-slate-700 mt-1">MIN</div>
+              <div class="p-2 bg-green-50 border-2 border-slate-900">
+                <div id="cd-mins" class="font-mono text-xl sm:text-2xl font-bold text-[#16a34a] tabular-nums">00</div>
+                <div class="font-mono text-[10px] font-bold text-slate-700">MIN</div>
               </div>
-              <div class="p-3 bg-[#ccff00] border-2 border-slate-900">
-                <div id="cd-secs" class="font-mono text-2xl sm:text-3xl font-bold text-slate-900 tabular-nums">00</div>
-                <div class="font-mono text-[10px] font-bold text-slate-900 mt-1">SEC</div>
+              <div class="p-2 bg-[#ccff00] border-2 border-slate-900">
+                <div id="cd-secs" class="font-mono text-xl sm:text-2xl font-bold text-slate-900 tabular-nums">00</div>
+                <div class="font-mono text-[10px] font-bold text-slate-900">SEC</div>
               </div>
-            </div>
-
-            <div class="pt-4 border-t-2 border-slate-200 font-mono text-xs text-slate-700 flex items-center justify-between">
-              <span>GANESH VANDANA &amp; ID CHECK</span>
-              <span class="font-bold text-indigo-700">08:00 AM</span>
             </div>
           </div>
         </div>
@@ -202,6 +257,18 @@
             placeholder="Search events, venues, formats..."
             class="w-full md:w-72 px-4 py-2.5 bg-white border-2 border-slate-900 focus:border-indigo-600 outline-none font-mono text-xs text-slate-900"
           />
+        </div>
+
+        <div class="mb-8 overflow-x-auto pb-2">
+          <div id="track-filter-bar" class="track-filter-bar font-mono text-xs uppercase">
+            <span id="track-pill-indicator" class="track-pill-indicator" aria-hidden="true"></span>
+            <button type="button" data-track="all" class="track-pill is-active px-3.5 py-2 text-slate-900">ALL TRACKS</button>
+            <button type="button" data-track="software" class="track-pill px-3.5 py-2 text-slate-700">SOFTWARE</button>
+            <button type="button" data-track="robotics" class="track-pill px-3.5 py-2 text-slate-700">ROBOTICS</button>
+            <button type="button" data-track="startup" class="track-pill px-3.5 py-2 text-slate-700">STARTUP</button>
+            <button type="button" data-track="cultural" class="track-pill px-3.5 py-2 text-slate-700">CULTURAL</button>
+            <button type="button" data-track="gaming" class="track-pill px-3.5 py-2 text-slate-700">GAMING</button>
+          </div>
         </div>
 
         <div id="events-grid" class="space-y-12"></div>

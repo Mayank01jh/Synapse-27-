@@ -61,6 +61,117 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+function getTrackIconSvg(track) {
+  switch (track) {
+    case 'software':
+      return `<svg viewBox="0 0 24 24" class="w-4 h-4 text-slate-900" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+        <polyline points="4 17 10 11 4 5"></polyline>
+        <line x1="12" y1="19" x2="20" y2="19" class="icon-cursor-blink"></line>
+      </svg>`;
+    case 'robotics':
+      return `<svg viewBox="0 0 24 24" class="w-4 h-4 text-slate-900 icon-gear-spin" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>`;
+    case 'startup':
+      return `<svg viewBox="0 0 24 24" class="w-4 h-4 text-slate-900 icon-rocket-nudge" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+        <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+      </svg>`;
+    case 'cultural':
+      return `<svg viewBox="0 0 24 24" class="w-4 h-4 text-slate-900" fill="currentColor">
+        <rect x="4" y="8" width="3.5" height="12" class="icon-eq-bar"></rect>
+        <rect x="10.25" y="4" width="3.5" height="16" class="icon-eq-bar"></rect>
+        <rect x="16.5" y="10" width="3.5" height="10" class="icon-eq-bar"></rect>
+      </svg>`;
+    default:
+      return `<svg viewBox="0 0 24 24" class="w-4 h-4 text-slate-900 icon-dice-wobble" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+        <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"></circle>
+        <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"></circle>
+        <circle cx="12" cy="12" r="1.2" fill="currentColor"></circle>
+        <circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"></circle>
+        <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"></circle>
+      </svg>`;
+  }
+}
+
+function bindEventCardTilt(container) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  container.querySelectorAll('.event-card').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      const tiltX = (-ny * 6).toFixed(2);
+      const tiltY = (nx * 6).toFixed(2);
+      const shadowX = (7 - nx * 6).toFixed(1);
+      const shadowY = (7 - ny * 6).toFixed(1);
+      card.style.setProperty('--tilt-x', `${tiltX}deg`);
+      card.style.setProperty('--tilt-y', `${tiltY}deg`);
+      card.style.setProperty('--shadow-x', `${shadowX}px`);
+      card.style.setProperty('--shadow-y', `${shadowY}px`);
+      card.classList.add('is-tilting');
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.classList.remove('is-tilting');
+      card.style.removeProperty('--tilt-x');
+      card.style.removeProperty('--tilt-y');
+      card.style.removeProperty('--shadow-x');
+      card.style.removeProperty('--shadow-y');
+    });
+  });
+}
+
+function animatePrizeValue(el) {
+  if (el.dataset.animated === '1') return;
+  const raw = el.getAttribute('data-prize-raw') || el.textContent || '';
+  const match = raw.match(/^(₹)([\d,]+)(.*)$/);
+  if (!match) return;
+  el.dataset.animated = '1';
+
+  const prefix = match[1];
+  const target = Number(match[2].replace(/,/g, ''));
+  const suffix = match[3] || '';
+  if (!Number.isFinite(target) || target <= 0) return;
+
+  const duration = 680;
+  const start = performance.now();
+  const step = (now) => {
+    const progress = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(target * eased);
+    el.textContent = `${prefix}${current.toLocaleString('en-IN')}${suffix}`;
+    if (progress < 1) {
+      requestAnimationFrame(step);
+    } else {
+      el.textContent = raw;
+    }
+  };
+  requestAnimationFrame(step);
+}
+
+function observeEventPrizes(container) {
+  const prizeEls = container.querySelectorAll('[data-prize-raw]');
+  if (!prizeEls.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    return;
+  }
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animatePrizeValue(entry.target);
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.25 }
+  );
+  prizeEls.forEach((el) => obs.observe(el));
+}
+
 function renderEvents() {
   const container = document.getElementById('events-grid');
   if (!container) return;
@@ -86,13 +197,14 @@ function renderEvents() {
   }
 
   const trackMeta = [
-    { key: 'software', title: 'AI, Cybersecurity & Hackathon', card: 'card-blue', badge: 'bg-[#2563eb] text-white border-slate-900', prize: 'text-[#2563eb]', btn: 'hover:bg-[#2563eb] hover:text-white' },
-    { key: 'robotics', title: 'Hardware & Tech Expo', card: 'card-green', badge: 'bg-[#16a34a] text-white border-slate-900', prize: 'text-[#16a34a]', btn: 'hover:bg-[#16a34a] hover:text-white' },
-    { key: 'startup', title: 'Innovation Pitching', card: 'card-red', badge: 'bg-[#ef4444] text-white border-slate-900', prize: 'text-[#ef4444]', btn: 'hover:bg-[#ef4444] hover:text-white' },
-    { key: 'cultural', title: 'UI/UX, Debate & JAM', card: '', badge: 'bg-[#ccff00] text-slate-900 border-slate-900', prize: 'text-slate-900', btn: 'hover:bg-[#ccff00] hover:text-slate-900' },
-    { key: 'gaming', title: 'Quiz, Gadgets & Treasure Hunt', card: 'card-blue', badge: 'bg-[#2563eb] text-white border-slate-900', prize: 'text-[#2563eb]', btn: 'hover:bg-[#2563eb] hover:text-white' }
+    { key: 'software', title: 'AI, Cybersecurity & Hackathon', card: 'card-blue', accent: '#2563eb', badge: 'bg-[#2563eb] text-white border-slate-900', prize: 'text-[#2563eb]', btn: 'hover:text-white' },
+    { key: 'robotics', title: 'Hardware & Tech Expo', card: 'card-green', accent: '#16a34a', badge: 'bg-[#16a34a] text-white border-slate-900', prize: 'text-[#16a34a]', btn: 'hover:text-white' },
+    { key: 'startup', title: 'Innovation Pitching', card: 'card-red', accent: '#ef4444', badge: 'bg-[#ef4444] text-white border-slate-900', prize: 'text-[#ef4444]', btn: 'hover:text-white' },
+    { key: 'cultural', title: 'UI/UX, Debate & JAM', card: '', accent: '#ccff00', badge: 'bg-[#ccff00] text-slate-900 border-slate-900', prize: 'text-slate-900', btn: 'hover:text-slate-900' },
+    { key: 'gaming', title: 'Quiz, Gadgets & Treasure Hunt', card: 'card-blue', accent: '#2563eb', badge: 'bg-[#2563eb] text-white border-slate-900', prize: 'text-[#2563eb]', btn: 'hover:text-white' }
   ];
 
+  let cardIndex = 0;
   const sectionsHtml = trackMeta
     .map((meta) => {
       const items = filtered.filter((ev) => ev.track === meta.key);
@@ -108,28 +220,43 @@ function renderEvents() {
           </div>
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             ${items
-              .map(
-                (ev) => `
-              <div class="brutal-card ${meta.card} p-6 flex flex-col justify-between">
+              .map((ev) => {
+                const delay = Math.min(cardIndex * 45, 360);
+                cardIndex += 1;
+                const tickerText = `OPEN FOR REG • ${escapeHtml(ev.feeLabel)} • ${escapeHtml(ev.venue)} • LIMITED SLOTS`;
+                return `
+              <div
+                class="brutal-card event-card event-card-enter ${meta.card} p-6 pt-7 flex flex-col justify-between"
+                style="--stagger-delay: ${delay}ms; --card-accent: ${meta.accent}; --btn-wipe: ${meta.accent};"
+              >
+                <div class="event-ticker-strip" aria-hidden="true">
+                  <div class="event-ticker-track">
+                    <span>${tickerText}</span>
+                    <span>${tickerText}</span>
+                  </div>
+                </div>
                 <div>
                   <div class="flex items-center justify-between gap-2 font-mono text-xs mb-3">
-                    <span class="px-2 py-0.5 border font-bold uppercase ${meta.badge}">${escapeHtml(ev.track)}</span>
+                    <div class="flex items-center gap-2">
+                      <span class="track-icon-box" aria-hidden="true">${getTrackIconSvg(ev.track)}</span>
+                      <span class="px-2 py-0.5 border font-bold uppercase ${meta.badge}">${escapeHtml(ev.track)}</span>
+                    </div>
                     <span class="px-2 py-0.5 bg-slate-100 border border-slate-900 text-slate-900 font-bold">${escapeHtml(ev.feeLabel)}</span>
                   </div>
                   <h4 class="text-xl font-bold leading-snug text-slate-900">${escapeHtml(ev.name)}</h4>
                   <p class="text-sm text-slate-600 mt-2">${escapeHtml(ev.summary)}</p>
                   <div class="mt-4 pt-4 border-t border-slate-200 font-mono text-xs space-y-1 text-slate-700">
                     <div>FORMAT: <span class="text-slate-900 font-semibold">${escapeHtml(ev.format)}</span></div>
-                    <div>PRIZE: <span class="${meta.prize} font-bold">${escapeHtml(ev.prize)}</span></div>
+                    <div>PRIZE: <span class="${meta.prize} font-bold" data-prize-raw="${escapeHtml(ev.prize)}">${escapeHtml(ev.prize)}</span></div>
                     <div>VENUE: <span class="text-slate-900 font-semibold">${escapeHtml(ev.venue)}</span></div>
                   </div>
                 </div>
-                <button data-register-event="${escapeHtml(ev.id)}" class="mt-5 w-full brutal-btn-outline ${meta.btn} py-2.5 text-xs font-mono">
-                  REGISTER FOR EVENT →
+                <button data-register-event="${escapeHtml(ev.id)}" class="mt-5 w-full brutal-btn-outline event-reg-btn ${meta.btn} py-2.5 text-xs font-mono">
+                  REGISTER FOR EVENT <span class="event-reg-arrow">→</span>
                 </button>
               </div>
-            `
-              )
+            `;
+              })
               .join('')}
           </div>
         </div>
@@ -142,6 +269,9 @@ function renderEvents() {
   container.querySelectorAll('[data-register-event]').forEach((btn) => {
     btn.addEventListener('click', () => openRegisterModal(btn.getAttribute('data-register-event')));
   });
+
+  bindEventCardTilt(container);
+  observeEventPrizes(container);
 }
 
 function renderSchedule(dayKey) {
@@ -327,8 +457,288 @@ function observeReveals() {
   els.forEach((el) => obs.observe(el));
 }
 
+let matrixBoostUntil = 0;
+
+function initHeroMatrix() {
+  const canvas = document.getElementById('hero-matrix-canvas');
+  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const chars = '01SYNAPSE27{}<>/[]#$@*&'.split('');
+  const fontSize = 14;
+  let columns = 0;
+  let drops = [];
+
+  const resize = () => {
+    const parent = canvas.parentElement;
+    canvas.width = parent ? parent.clientWidth : window.innerWidth;
+    canvas.height = parent ? parent.clientHeight : 520;
+    columns = Math.max(1, Math.floor(canvas.width / fontSize));
+    drops = Array.from({ length: columns }, () => Math.floor(Math.random() * -25));
+  };
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  let lastFrame = 0;
+  const draw = (now) => {
+    const boosted = now < matrixBoostUntil;
+    const interval = boosted ? 24 : 58;
+    if (now - lastFrame >= interval) {
+      lastFrame = now;
+      ctx.fillStyle = boosted ? 'rgba(248, 250, 252, 0.16)' : 'rgba(248, 250, 252, 0.24)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.font = `700 ${fontSize}px "JetBrains Mono", monospace`;
+      for (let i = 0; i < drops.length; i += 1) {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        const x = i * fontSize;
+        const y = drops[i] * fontSize;
+        if (boosted) {
+          ctx.fillStyle = i % 3 === 0 ? '#ef4444' : '#2563eb';
+        } else {
+          ctx.fillStyle = i % 5 === 0 ? '#2563eb' : '#0f172a';
+        }
+        ctx.fillText(text, x, y);
+
+        if (y > canvas.height && Math.random() > 0.972) {
+          drops[i] = 0;
+        }
+        drops[i] += boosted ? 2 : 1;
+      }
+    }
+    requestAnimationFrame(draw);
+  };
+
+  requestAnimationFrame(draw);
+}
+
+function initHackerTerminal() {
+  const out = document.getElementById('hacker-terminal-output');
+  const card = document.getElementById('hacker-terminal-card');
+  const glitchTitle = document.getElementById('hero-glitch-title');
+  const overclockBtn = document.getElementById('overclock-btn');
+  if (!out) return;
+
+  const sequences = [
+    { cmd: 'ssh -i ~/.ssh/verve_key root@synapse27.iilm', res: '[OK] Handshake verified -> IILM Gurugram Node', color: 'text-emerald-400' },
+    { cmd: 'nmap -sV --script=ctf-enum 19.01.2027/24', res: '[FOUND] 14_events.json • 5 tracks online', color: 'text-sky-400' },
+    { cmd: 'python3 exploit_prompt_wars.py --mode=turbo', res: '[INJECTED] AI + Cyber + Hardware payloads ready', color: 'text-[#ccff00]' },
+    { cmd: 'cargo build --release --target=hackathon-6hr', res: '[COMPILED] 0 errors • Prize pool unlocked', color: 'text-emerald-400' },
+    { cmd: './verify_gate_pass --qr --verve-club', res: '[ACCESS GRANTED] Claim your pass below ↓', color: 'text-rose-400' }
+  ];
+
+  const lines = [];
+  let seqIdx = 0;
+  let charIdx = 0;
+  let phase = 'typing';
+  let timerId = null;
+
+  const renderTerminal = (typingText = '') => {
+    const visible = lines.slice(-5);
+    const historyHtml = visible
+      .map(
+        (item) =>
+          `<div class="${item.color}">${escapeHtml(item.text)}</div>`
+      )
+      .join('');
+    const cursor = '<span class="icon-cursor-blink inline-block w-2 h-3.5 bg-[#ccff00] align-middle ml-1"></span>';
+    const activeLine =
+      phase === 'typing'
+        ? `<div><span class="text-[#ccff00]">$</span> <span class="text-white">${escapeHtml(typingText)}</span>${cursor}</div>`
+        : `<div><span class="text-[#ccff00]">$</span> ${cursor}</div>`;
+    out.innerHTML = historyHtml + activeLine;
+  };
+
+  const tick = () => {
+    const current = sequences[seqIdx % sequences.length];
+    if (phase === 'typing') {
+      charIdx += 1;
+      renderTerminal(current.cmd.slice(0, charIdx));
+      if (charIdx >= current.cmd.length) {
+        lines.push({ text: `$ ${current.cmd}`, color: 'text-slate-300' });
+        lines.push({ text: current.res, color: current.color });
+        phase = 'pause';
+        renderTerminal();
+        timerId = setTimeout(() => {
+          seqIdx += 1;
+          charIdx = 0;
+          phase = 'typing';
+          tick();
+        }, 1250);
+      } else {
+        timerId = setTimeout(tick, 28 + Math.random() * 28);
+      }
+    }
+  };
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    lines.push({ text: `$ ${sequences[0].cmd}`, color: 'text-slate-300' });
+    lines.push({ text: sequences[0].res, color: sequences[0].color });
+    lines.push({ text: sequences[4].res, color: sequences[4].color });
+    phase = 'pause';
+    renderTerminal();
+  } else {
+    tick();
+  }
+
+  overclockBtn?.addEventListener('click', () => {
+    matrixBoostUntil = performance.now() + 2400;
+    if (card) {
+      card.classList.remove('overclock-shake');
+      void card.offsetWidth;
+      card.classList.add('overclock-shake');
+    }
+    if (glitchTitle) {
+      glitchTitle.classList.remove('is-glitching');
+      void glitchTitle.offsetWidth;
+      glitchTitle.classList.add('is-glitching');
+    }
+    lines.push({ text: '[⚡ OVERCLOCK] ROOT_ACCESS: 100% • MATRIX_TURBO ON', color: 'text-[#ccff00] font-bold' });
+    renderTerminal(phase === 'typing' ? sequences[seqIdx % sequences.length].cmd.slice(0, charIdx) : '');
+    if (timerId) {
+      clearTimeout(timerId);
+      charIdx = 0;
+      phase = 'typing';
+      seqIdx = (seqIdx + 1) % sequences.length;
+      timerId = setTimeout(tick, 260);
+    }
+  });
+}
+
+function initHackerIntro() {
+  const overlay = document.getElementById('hacker-intro-overlay');
+  if (!overlay) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    overlay.remove();
+    return;
+  }
+
+  const stage = document.getElementById('intro-hacker-stage');
+  if (stage && window.SynapseCartoons?.CARTOONS?.hackerCoder) {
+    stage.innerHTML = window.SynapseCartoons.CARTOONS.hackerCoder;
+  }
+
+  const consoleEl = document.getElementById('intro-console-lines');
+  const barEl = document.getElementById('intro-progress-bar');
+  const pctEl = document.getElementById('intro-progress-pct');
+  const statusEl = document.getElementById('intro-status-text');
+  const skipBtn = document.getElementById('skip-intro-btn');
+  const canvas = document.getElementById('intro-matrix-canvas');
+
+  let unlocked = false;
+  let rafId = null;
+
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      const chars = '01SYNAPSE27{}<>/[]#$@'.split('');
+      const fontSize = 15;
+      let cols = 0;
+      let drops = [];
+      const resize = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        cols = Math.max(1, Math.floor(canvas.width / fontSize));
+        drops = Array.from({ length: cols }, () => Math.floor(Math.random() * -20));
+      };
+      resize();
+      window.addEventListener('resize', resize);
+
+      let last = 0;
+      const drawIntroMatrix = (now) => {
+        if (unlocked) return;
+        if (now - last >= 36) {
+          last = now;
+          ctx.fillStyle = 'rgba(7, 11, 20, 0.18)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.font = `700 ${fontSize}px "JetBrains Mono", monospace`;
+          for (let i = 0; i < drops.length; i += 1) {
+            const ch = chars[Math.floor(Math.random() * chars.length)];
+            ctx.fillStyle = i % 6 === 0 ? '#ccff00' : '#22c55e';
+            ctx.fillText(ch, i * fontSize, drops[i] * fontSize);
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.96) {
+              drops[i] = 0;
+            }
+            drops[i] += 1;
+          }
+        }
+        rafId = requestAnimationFrame(drawIntroMatrix);
+      };
+      rafId = requestAnimationFrame(drawIntroMatrix);
+    }
+  }
+
+  const logSteps = [
+    { at: 12, text: '$ ssh root@synapse27.iilm.edu.in', cls: 'text-slate-300' },
+    { at: 32, text: '[OK] Bypassing boredom_firewall... DONE', cls: 'text-emerald-400' },
+    { at: 55, text: '[OK] Loading 14_competitions + 5_tracks.bin', cls: 'text-sky-400' },
+    { at: 78, text: '[OK] Arming 6-HR Hackathon & CTF Arena', cls: 'text-[#ccff00]' },
+    { at: 96, text: '[BREACH COMPLETE] Welcome to SYNAPSE \'27!', cls: 'text-rose-400 font-bold' }
+  ];
+
+  let nextLog = 0;
+  const totalMs = 2850;
+  const start = performance.now();
+
+  const unlock = () => {
+    if (unlocked) return;
+    unlocked = true;
+    if (rafId) cancelAnimationFrame(rafId);
+    overlay.classList.add('is-unlocking');
+    const glitchTitle = document.getElementById('hero-glitch-title');
+    if (glitchTitle) glitchTitle.classList.add('is-glitching');
+    setTimeout(() => overlay.remove(), 650);
+  };
+
+  skipBtn?.addEventListener('click', unlock);
+  const onEsc = (e) => {
+    if (e.key === 'Escape') {
+      document.removeEventListener('keydown', onEsc);
+      unlock();
+    }
+  };
+  document.addEventListener('keydown', onEsc);
+
+  const stepProgress = (now) => {
+    if (unlocked) return;
+    const elapsed = now - start;
+    const pct = Math.min(100, Math.round((elapsed / totalMs) * 100));
+    if (barEl) barEl.style.width = `${pct}%`;
+    if (pctEl) pctEl.textContent = `${pct}%`;
+
+    while (nextLog < logSteps.length && pct >= logSteps[nextLog].at) {
+      if (consoleEl) {
+        const line = document.createElement('div');
+        line.className = logSteps[nextLog].cls;
+        line.textContent = logSteps[nextLog].text;
+        consoleEl.appendChild(line);
+      }
+      nextLog += 1;
+    }
+
+    if (pct >= 100) {
+      if (statusEl) {
+        statusEl.textContent = 'ACCESS GRANTED — LAUNCHING SYNAPSE \'27...';
+        statusEl.className = 'text-[#ccff00] font-bold';
+      }
+      setTimeout(unlock, 380);
+      return;
+    }
+
+    requestAnimationFrame(stepProgress);
+  };
+
+  requestAnimationFrame(stepProgress);
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   if (window.SynapseCartoons) window.SynapseCartoons.mountCartoons();
+  initHackerIntro();
+  initHeroMatrix();
+  initHackerTerminal();
   initCountdown();
   observeReveals();
   await loadEvents();
@@ -383,15 +793,39 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderEvents();
   });
 
+  const positionTrackIndicator = (activeBtn) => {
+    const bar = document.getElementById('track-filter-bar');
+    const indicator = document.getElementById('track-pill-indicator');
+    if (!bar || !indicator || !activeBtn) return;
+    const barRect = bar.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    const offsetX = btnRect.left - barRect.left + bar.scrollLeft;
+    const offsetY = btnRect.top - barRect.top;
+    indicator.style.width = `${btnRect.width}px`;
+    indicator.style.height = `${btnRect.height}px`;
+    indicator.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+    indicator.style.opacity = '1';
+  };
+
+  const initialTrackPill = document.querySelector('.track-pill.is-active');
+  if (initialTrackPill) {
+    requestAnimationFrame(() => positionTrackIndicator(initialTrackPill));
+  }
+  window.addEventListener('resize', () => {
+    const current = document.querySelector('.track-pill.is-active');
+    if (current) positionTrackIndicator(current);
+  });
+
   document.querySelectorAll('.track-pill').forEach((pill) => {
     pill.addEventListener('click', () => {
       activeTrack = pill.getAttribute('data-track');
       document.querySelectorAll('.track-pill').forEach((p) => {
-        p.classList.remove('bg-[#ccff00]', 'font-bold');
-        p.classList.add('bg-white', 'text-slate-900');
+        p.classList.remove('is-active', 'text-slate-900');
+        p.classList.add('text-slate-700');
       });
-      pill.classList.remove('bg-white');
-      pill.classList.add('bg-[#ccff00]', 'text-slate-900', 'font-bold');
+      pill.classList.remove('text-slate-700');
+      pill.classList.add('is-active', 'text-slate-900');
+      positionTrackIndicator(pill);
       renderEvents();
     });
   });

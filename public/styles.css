@@ -276,6 +276,383 @@ body {
   100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
 }
 
+/* --- Events Section Neo-Brutalist Animations --- */
+.track-filter-bar {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  padding: 0.375rem;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0 var(--border);
+}
+
+.track-pill-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--yellow);
+  border: 2px solid var(--border);
+  box-shadow: 2px 2px 0 var(--border);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition:
+    transform 0.32s cubic-bezier(0.34, 1.45, 0.64, 1),
+    width 0.32s cubic-bezier(0.34, 1.45, 0.64, 1),
+    height 0.25s ease,
+    opacity 0.2s ease;
+}
+
+.track-pill {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border: 2px solid transparent;
+  transition: color 0.18s ease, transform 0.15s ease;
+}
+
+.track-pill:hover {
+  transform: translateY(-1px);
+}
+
+.track-pill.is-active {
+  color: var(--border);
+  font-weight: 700;
+}
+
+.event-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    border-color 0.15s ease;
+}
+
+.event-card-enter {
+  opacity: 0;
+  transform: translateY(22px) scale(0.97);
+  animation: eventCardPop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: var(--stagger-delay, 0ms);
+}
+
+@keyframes eventCardPop {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.event-card.is-tilting {
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translate(-3px, -3px);
+  box-shadow:
+    var(--shadow-x, 7px) var(--shadow-y, 7px) 0 var(--card-accent, var(--yellow)),
+    var(--shadow-x, 7px) var(--shadow-y, 7px) 0 2px var(--border);
+}
+
+.event-card:active {
+  transform: translate(2px, 2px) scale(0.99);
+  box-shadow: 2px 2px 0 var(--border);
+}
+
+/* Hover Ticker Strip */
+.event-ticker-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background: var(--border);
+  color: var(--yellow);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 2px solid var(--border);
+  transform: translateY(-105%);
+  transition: transform 0.24s cubic-bezier(0.34, 1.4, 0.64, 1);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.event-card:hover .event-ticker-strip,
+.event-card:focus-within .event-ticker-strip {
+  transform: translateY(0);
+}
+
+.event-ticker-track {
+  display: flex;
+  gap: 1.5rem;
+  white-space: nowrap;
+  width: max-content;
+  animation: eventTickerScroll 7s linear infinite;
+}
+
+@keyframes eventTickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Track-themed Animated Icons */
+.track-icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+  box-shadow: 2px 2px 0 var(--border);
+  flex-shrink: 0;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease;
+}
+
+.event-card:hover .track-icon-box {
+  transform: rotate(-6deg) scale(1.1);
+  background: var(--yellow);
+}
+
+.icon-cursor-blink {
+  animation: cursorBlink 1.05s steps(2, start) infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.icon-gear-spin {
+  transform-origin: center;
+  animation: spinSlow 8s linear infinite;
+}
+
+.event-card:hover .icon-gear-spin {
+  animation-duration: 2.2s;
+}
+
+.icon-rocket-nudge {
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.event-card:hover .icon-rocket-nudge {
+  transform: translate(2px, -3px) rotate(-6deg);
+}
+
+.icon-eq-bar {
+  transform-origin: bottom;
+  animation: eqBounce 0.95s ease-in-out infinite alternate;
+}
+
+.icon-eq-bar:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.icon-eq-bar:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes eqBounce {
+  0% { transform: scaleY(0.45); }
+  100% { transform: scaleY(1); }
+}
+
+.icon-dice-wobble {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.event-card:hover .icon-dice-wobble {
+  transform: rotate(18deg) scale(1.1);
+}
+
+/* Register Button Sweep & Arrow Slide */
+.event-reg-btn {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.event-reg-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--btn-wipe, var(--blue));
+  transform: translateX(-102%);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.event-reg-btn:hover::before {
+  transform: translateX(0);
+}
+
+.event-reg-arrow {
+  display: inline-block;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.event-reg-btn:hover .event-reg-arrow {
+  transform: translateX(5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-card-enter,
+  .event-ticker-track,
+  .icon-cursor-blink,
+  .icon-gear-spin,
+  .icon-eq-bar,
+  .hacker-hand-left,
+  .hacker-hand-right,
+  .hacker-float-1,
+  .hacker-float-2,
+  .hacker-float-3,
+  .hacker-visor-scan,
+  .hacker-screen-pulse {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* --- Crazy Hacker Landing Animations --- */
+.hacker-hand-left {
+  animation: typeLeft 0.22s steps(2, end) infinite alternate;
+}
+
+.hacker-hand-right {
+  animation: typeRight 0.19s steps(2, end) infinite alternate;
+}
+
+@keyframes typeLeft {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(2px, -4px); }
+}
+
+@keyframes typeRight {
+  0% { transform: translate(0, -3px); }
+  100% { transform: translate(-2px, 1px); }
+}
+
+.hacker-float-1 {
+  animation: floatBob 2.8s ease-in-out infinite;
+}
+
+.hacker-float-2 {
+  animation: floatBob 3.3s ease-in-out infinite reverse;
+}
+
+.hacker-float-3 {
+  animation: floatBob 2.4s ease-in-out infinite;
+}
+
+.hacker-visor-scan {
+  animation: visorFlicker 2.6s linear infinite;
+}
+
+@keyframes visorFlicker {
+  0%, 90%, 100% { opacity: 1; }
+  92% { opacity: 0.45; transform: translateX(1px); }
+  94% { opacity: 1; transform: translateX(-1px); }
+  96% { opacity: 0.7; }
+}
+
+.hacker-screen-pulse {
+  animation: screenPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes screenPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+
+.hacker-terminal {
+  position: relative;
+  background: #090d16;
+  color: #e2e8f0;
+  border: 2px solid var(--border);
+  box-shadow: 8px 8px 0 var(--yellow), 8px 8px 0 2px var(--border);
+  overflow: hidden;
+}
+
+.hacker-terminal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(204, 255, 0, 0.03) 0px,
+    rgba(204, 255, 0, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+.glitch-title {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-title:hover,
+.glitch-title.is-glitching {
+  animation: cyberGlitch 0.35s steps(2, end) 2;
+}
+
+@keyframes cyberGlitch {
+  0% { text-shadow: -3px 0 #ef4444, 3px 0 #2563eb; transform: translate(0); }
+  25% { text-shadow: 3px 0 #ccff00, -3px 0 #ef4444; transform: translate(-2px, 1px); }
+  50% { text-shadow: -2px 0 #2563eb, 2px 0 #ccff00; transform: translate(2px, -1px); }
+  75% { text-shadow: 2px 0 #ef4444, -2px 0 #22c55e; transform: translate(-1px, 0); }
+  100% { text-shadow: none; transform: translate(0); }
+}
+
+.overclock-shake {
+  animation: overclockShake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes overclockShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-4px, 2px); }
+  40% { transform: translate(4px, -2px); }
+  60% { transform: translate(-3px, -1px); }
+  80% { transform: translate(3px, 2px); }
+}
+
+/* --- Full-Screen Hacker Intro Overlay --- */
+.intro-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(204, 255, 0, 0.04) 0px,
+    rgba(204, 255, 0, 0.04) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+#hacker-intro-overlay {
+  transition: transform 0.62s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.45s ease;
+}
+
+#hacker-intro-overlay.is-unlocking {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
 @media print {
   body {
     background: #ffffff !important;
