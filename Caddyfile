@@ -1,0 +1,22 @@
+# Set SITE_ADDRESS in .env: your domain (Caddy gets a free HTTPS certificate) or :80 for plain HTTP on a LAN.
+{$SITE_ADDRESS::80} {
+	encode zstd gzip
+
+	# API and WebSocket. handle_path strips /api, and the app is told ROOT_PATH=/api so cookie paths match.
+	handle_path /api/* {
+		reverse_proxy api:8000
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		-Server
+	}
+	request_body {
+		max_size 12MB
+	}
+}

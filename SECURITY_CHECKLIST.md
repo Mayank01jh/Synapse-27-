@@ -2,7 +2,6 @@
 
 > **Event:** SYNAPSE 2027 — Annual National Tech & Cultural Festival  
 > **Initiated by:** VERVE Club, IILM University Gurugram  
-> **Architecture & Platform:** Site by Mayank  
 > **Target Environment:** Development & Production Hardening Guide  
 > **Document Status:** Active / Pre-Production Verified  
 
@@ -245,4 +244,4 @@ Before opening registrations to students across colleges:
 - [ ] Perform gate scanner dry-run using mobile phone camera on `/verify.html`.
 
 ---
-*SYNAPSE 2027 • Initiated by VERVE Club, IILM University • Site by Mayank*
+*SYNAPSE 2027 • Initiated by VERVE Club, IILM University, Gurugram*

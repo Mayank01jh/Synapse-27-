@@ -1,8 +1,6 @@
 # Product Requirements Document (PRD) — v2.0
 ## Project: SYNAPSE 2027 — Flagship Tech Fest Web & Registration Platform
 ### Initiated by: VERVE Club, IILM University, Gurugram
-### Designed & Developed by: Mayank
-
 ---
 
 ## 1. Executive Summary & Vision
@@ -15,7 +13,7 @@
 2. Provide an end-to-end automated **Student Registration, Payment Confirmation, and Database Persistence** engine.
 3. Automatically generate and dispatch **Verifiable Holographic Digital Tickets with QR Codes via Automated Email** upon payment confirmation.
 4. Supply an on-site **Gate Check-in / Ticket Scanner** module for VERVE Club event coordinators to scan and validate student admissions.
-5. Anchor branding and attribution: **"Initiated by VERVE Club, IILM University"** and **"Site by Mayank"**.
+5. Anchor branding and attribution: **"Initiated by VERVE Club, IILM University"**.
 
 ---
 
@@ -81,7 +79,7 @@ flowchart TD
   - Student & Event metadata block (Track, Venue, Entry Gate, Reporting Time)
   - Security hologram watermark and instructions
   - Direct PDF/Print ticket link
-  - Mandatory footer: *Initiated by VERVE Club, IILM University | Site by Mayank*.
+  - Mandatory footer: *Initiated by VERVE Club, IILM University, Gurugram*.
 
 ### 3.5 Gate Verification & Admin Dashboard
 - **Admin Portal (`/admin`)**:
@@ -102,4 +100,4 @@ flowchart TD
 | **Payment Confirmation** | < 1s latency to record payment & mark CONFIRMED | Database query verification |
 | **Automated Email Dispatch** | Email sent with embedded ticket & QR code within 3 seconds | Automated test & inbox check |
 | **Ticket Verification** | Gate scan verifies attendee authenticity and logs check-in | QR scanner test at `/verify` |
-| **Attribution & Identity** | Consistent branding: VERVE Club IILM, Site by Mayank | UI and email template audit |
+| **Attribution & Identity** | Consistent branding: VERVE Club IILM | UI and email template audit |

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy &amp; Data Rights — SYNAPSE '27</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-[#f8fafc] text-slate-900">
+  <header class="border-b-2 border-slate-900 bg-white">
+    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="/" class="font-bold text-lg">SYNAPSE <span class="bg-[#ccff00] px-1 border border-slate-900">'27</span></a>
+      <a href="/" class="font-mono text-xs font-bold underline">← Back to Portal</a>
+    </div>
+  </header>
+  <main class="flex-1 max-w-4xl mx-auto px-4 py-10 space-y-6">
+    <h1 class="text-3xl font-bold uppercase">Privacy Policy &amp; Candidate Data Rights</h1>
+    <div class="brutal-card p-6 space-y-3 text-sm text-slate-700 leading-relaxed">
+      <p><strong>Data Storage:</strong> Full registration, payment, and check-in records are stored in MongoDB. A minimal attendance roster (Name, Registration Date, Contact, and College/University only) is mirrored in PostgreSQL.</p>
+      <p><strong>Security:</strong> Session tokens use HMAC-signed <code>HttpOnly; SameSite=Strict</code> cookies, and PII is scrubbed from operational audit logs.</p>
+      <p><strong>Your Rights (Export &amp; Deletion):</strong> You can export or anonymize/soft-delete your registration data anytime using your Ticket ID and registered email below.</p>
+    </div>
+    <div class="brutal-card card-blue p-6 space-y-4">
+      <h2 class="font-bold uppercase text-lg">Export or Delete Your Data</h2>
+      <div class="grid sm:grid-cols-2 gap-3">
+        <input id="p-ticket" placeholder="Ticket ID (SYN27-XXXXXXXX)" class="px-3 py-2 border-2 border-slate-900 font-mono text-xs uppercase" />
+        <input id="p-email" type="email" placeholder="Registered Email" class="px-3 py-2 border-2 border-slate-900 font-mono text-xs" />
+      </div>
+      <div class="flex gap-3">
+        <button id="export-btn" class="brutal-btn-blue px-4 py-2 text-xs font-mono">EXPORT JSON</button>
+        <button id="delete-btn" class="brutal-btn-red px-4 py-2 text-xs font-mono">DELETE / ANONYMIZE</button>
+      </div>
+      <pre id="p-output" class="hidden p-3 bg-slate-100 border border-slate-900 font-mono text-xs overflow-x-auto"></pre>
+    </div>
+  </main>
+  <footer class="border-t-2 border-slate-900 bg-white py-5 text-center font-mono text-xs text-slate-600">
+    SYNAPSE '27 • Initiated by VERVE Club, IILM University, Gurugram
+  </footer>
+  <script>
+    const out = document.getElementById('p-output');
+    document.getElementById('export-btn').addEventListener('click', async () => {
+      const t = document.getElementById('p-ticket').value.trim();
+      const e = document.getElementById('p-email').value.trim();
+      const res = await fetch(`/api/privacy/export?ticketId=${encodeURIComponent(t)}&email=${encodeURIComponent(e)}`);
+      out.textContent = JSON.stringify(await res.json(), null, 2);
+      out.classList.remove('hidden');
+    });
+    document.getElementById('delete-btn').addEventListener('click', async () => {
+      const t = document.getElementById('p-ticket').value.trim();
+      const e = document.getElementById('p-email').value.trim();
+      const res = await fetch('/api/privacy/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ticketId: t, email: e })
+      });
+      out.textContent = JSON.stringify(await res.json(), null, 2);
+      out.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

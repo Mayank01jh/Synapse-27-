@@ -152,7 +152,7 @@ function buildTicketEmailHtml({ ticket, eventMeta, qrCid, verifyUrl, printUrl })
     </tr>
     <tr>
       <td style="padding:14px 24px;background:#f1f5f9;border-top:2px solid #0f172a;font-size:11px;color:#475569;text-align:center;">
-        Initiated by VERVE Club, IILM University | Site by Mayank
+        Initiated by VERVE Club, IILM University, Gurugram
       </td>
     </tr>
   </table>
@@ -175,7 +175,7 @@ async function sendTicketEmail({ ticket, eventMeta, qrDataUrl, baseUrl }) {
     from,
     to: ticket.email,
     subject: `[SYNAPSE '27] Confirmed Pass ${ticket.ticket_id} — ${ticket.event_name}`,
-    text: `SYNAPSE '27 | VERVE Club IILM University\nDates: 19-20 Jan 2027\nTicket ID: ${ticket.ticket_id}\nAttendee: ${ticket.full_name}\nEvent: ${ticket.event_name}\nGate: ${eventMeta?.gate || 'Main Gate'}\nVerify: ${verifyUrl}\n\nInitiated by VERVE Club, IILM University | Site by Mayank`,
+    text: `SYNAPSE '27 | VERVE Club IILM University\nDates: 19-20 Jan 2027\nTicket ID: ${ticket.ticket_id}\nAttendee: ${ticket.full_name}\nEvent: ${ticket.event_name}\nGate: ${eventMeta?.gate || 'Main Gate'}\nVerify: ${verifyUrl}\n\nInitiated by VERVE Club, IILM University, Gurugram`,
     html,
     attachments: [
       {

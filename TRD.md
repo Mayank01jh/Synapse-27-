@@ -1,7 +1,7 @@
 # Technical Requirements Document (TRD) — v2.0
 ## Project: SYNAPSE 2027 Full-Stack Platform
 ### Architecture, API, Database, Payment & Email Engine
-### Initiator: VERVE Club IILM | Creator: Mayank
+### Initiator: VERVE Club IILM, Gurugram
 
 ---
 
@@ -150,7 +150,7 @@ CREATE TABLE IF NOT EXISTS checkins (
   - Embedded ticket details: Student name, College, Event/Track, Unique Serial Number.
   - Embedded high-res QR code image for gate scanning.
   - Instructions for campus entry, reporting time, and ID proof requirements.
-  - Mandatory attribution: *Initiated by VERVE Club, IILM University | Site by Mayank*.
+  - Mandatory attribution: *Initiated by VERVE Club, IILM University, Gurugram*.
 
 ---
 

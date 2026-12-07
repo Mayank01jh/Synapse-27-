@@ -10,9 +10,13 @@ const VALID_TRACKS = new Set(['software', 'robotics', 'startup', 'cultural', 'ga
 const VALID_ROLES = new Set(['Hacker', 'Roboticist', 'Pitcher', 'Attendee']);
 const VALID_PAYMENT_METHODS = new Set(['UPI', 'CARD', 'NETBANKING', 'FREE']);
 
-/**
- * Strips HTML angle brackets and truncates input to 500 chars.
- */
+// Ephemeral fallback secret in dev; set SESSION_SECRET in production
+const EPHEMERAL_SECRET = crypto.randomBytes(32).toString('hex');
+
+function getSessionSecret() {
+  return process.env.SESSION_SECRET || EPHEMERAL_SECRET;
+}
+
 function sanitize(value, maxLen = 500) {
   if (value === null || value === undefined) return '';
   return String(value)
@@ -56,20 +60,93 @@ function timingSafeCompare(expected, provided) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
+// --- HMAC-Signed HttpOnly Session Cookies (Checklist #21, #33, #37) ---
+function signSessionToken(scope, ttlSeconds = 4 * 3600) {
+  const payload = Buffer.from(
+    JSON.stringify({
+      scope,
+      exp: Math.floor(Date.now() / 1000) + ttlSeconds,
+      nonce: crypto.randomBytes(8).toString('hex')
+    })
+  ).toString('base64url');
+  const sig = crypto.createHmac('sha256', getSessionSecret()).update(payload).digest('base64url');
+  return `${payload}.${sig}`;
+}
+
+function verifySessionToken(token, expectedScope) {
+  if (!token || typeof token !== 'string' || !token.includes('.')) return false;
+  const [payload, sig] = token.split('.');
+  const expectedSig = crypto.createHmac('sha256', getSessionSecret()).update(payload).digest('base64url');
+  if (!timingSafeCompare(expectedSig, sig)) return false;
+  try {
+    const data = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+    if (data.scope !== expectedScope) return false;
+    if (typeof data.exp !== 'number' || data.exp < Math.floor(Date.now() / 1000)) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function parseCookies(req) {
+  const header = req.headers.cookie || '';
+  const out = {};
+  for (const part of header.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx === -1) continue;
+    const key = part.slice(0, idx).trim();
+    const val = part.slice(idx + 1).trim();
+    if (key) out[key] = decodeURIComponent(val);
+  }
+  return out;
+}
+
 function requireAdminKey(req, res, next) {
   const provided = req.get('x-admin-token') || '';
-  if (!timingSafeCompare(getAdminPin(), provided)) {
-    return res.status(401).json({ success: false, error: 'Unauthorized: valid 6-digit Admin PIN required.' });
+  const cookies = parseCookies(req);
+  if (timingSafeCompare(getAdminPin(), provided) || verifySessionToken(cookies.synapse_admin_session, 'admin')) {
+    return next();
   }
-  return next();
+  return res.status(401).json({ success: false, error: 'Unauthorized: valid 6-digit Admin PIN required.' });
 }
 
 function requireGatePin(req, res, next) {
   const provided = req.get('x-gate-token') || '';
-  if (!timingSafeCompare(getGatePin(), provided)) {
-    return res.status(401).json({ success: false, valid: false, error: 'Unauthorized: valid 6-digit Gate PIN required.' });
+  const cookies = parseCookies(req);
+  if (timingSafeCompare(getGatePin(), provided) || verifySessionToken(cookies.synapse_gate_session, 'gate')) {
+    return next();
   }
-  return next();
+  return res.status(401).json({ success: false, valid: false, error: 'Unauthorized: valid 6-digit Gate PIN required.' });
+}
+
+// --- Field-Level AES-256-GCM Encryption (Checklist #35) ---
+function getEncKeyBuffer() {
+  const raw = process.env.DATA_ENCRYPTION_KEY;
+  if (!raw) return null;
+  return crypto.createHash('sha256').update(raw).digest();
+}
+
+function encryptField(plaintext) {
+  const key = getEncKeyBuffer();
+  if (!key || !plaintext) return null;
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
+  const enc = Buffer.concat([cipher.update(String(plaintext), 'utf8'), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  return `${iv.toString('base64url')}.${tag.toString('base64url')}.${enc.toString('base64url')}`;
+}
+
+// --- PII Scrubbing for Logs (Checklist #41) ---
+function maskEmail(email) {
+  const s = String(email || '');
+  const [local, domain] = s.split('@');
+  if (!domain) return '***';
+  return `${local.slice(0, 2)}***@${domain}`;
+}
+
+function maskPhone(phone) {
+  const s = String(phone || '');
+  return s.length > 4 ? `${'*'.repeat(s.length - 4)}${s.slice(-4)}` : '****';
 }
 
 module.exports = {
@@ -86,6 +163,12 @@ module.exports = {
   getAdminPin,
   getGatePin,
   timingSafeCompare,
+  signSessionToken,
+  verifySessionToken,
+  parseCookies,
   requireAdminKey,
-  requireGatePin
+  requireGatePin,
+  encryptField,
+  maskEmail,
+  maskPhone
 };

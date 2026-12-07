@@ -99,22 +99,16 @@
   </main>
 
   <footer class="border-t-2 border-slate-900 bg-white py-5 text-center font-mono text-xs text-slate-600">
-    SYNAPSE '27 • Initiated by VERVE Club, IILM University | Site by Mayank
+    SYNAPSE '27 • Initiated by VERVE Club, IILM University, Gurugram
   </footer>
 
   <script>
     'use strict';
-    const STORAGE_KEY = 'synapse_gate_pin';
     const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     let qrScanner = null;
     let cameraActive = false;
 
-    function getPin() {
-      return sessionStorage.getItem(STORAGE_KEY) || '';
-    }
-
     function showLock() {
-      sessionStorage.removeItem(STORAGE_KEY);
       document.getElementById('pin-overlay').classList.remove('hidden');
       document.getElementById('pin-input').value = '';
       document.getElementById('pin-input').focus();
@@ -131,9 +125,6 @@
     }
 
     async function verifyTicket(rawInput) {
-      const pin = getPin();
-      if (!pin) return showLock();
-
       const ticketId = extractTicketId(rawInput);
       const panel = document.getElementById('verify-result');
       panel.className = 'p-6 border-2 border-slate-900 bg-white min-h-[340px]';
@@ -141,12 +132,13 @@
 
       try {
         const res = await fetch(`/api/verify/${encodeURIComponent(ticketId)}`, {
-          headers: { 'x-gate-token': pin }
+          credentials: 'same-origin'
         });
         if (res.status === 401) {
           showLock();
           return;
         }
+        hideLock();
         const data = await res.json();
 
         if (!res.ok || !data.valid) {
@@ -192,9 +184,9 @@
           const scannedBy = document.getElementById('scanned-by').value;
           const cRes = await fetch(`/api/checkin/${encodeURIComponent(t.ticketId)}`, {
             method: 'POST',
+            credentials: 'same-origin',
             headers: {
-              'Content-Type': 'application/json',
-              'x-gate-token': getPin()
+              'Content-Type': 'application/json'
             },
             body: JSON.stringify({ gateName, scannedBy })
           });
@@ -215,14 +207,15 @@
       const params = new URLSearchParams(window.location.search);
       const tParam = params.get('ticket');
 
-      if (getPin()) {
-        hideLock();
-        if (tParam) {
-          document.getElementById('manual-ticket-input').value = tParam;
-          verifyTicket(tParam);
-        }
+      if (tParam) {
+        document.getElementById('manual-ticket-input').value = tParam;
+        verifyTicket(tParam);
       } else {
-        showLock();
+        // Probe session cookie silently
+        fetch('/api/verify/SYN27-00000000', { credentials: 'same-origin' }).then((r) => {
+          if (r.status === 401) showLock();
+          else hideLock();
+        }).catch(showLock);
       }
 
       document.getElementById('pin-form').addEventListener('submit', async (e) => {
@@ -234,6 +227,7 @@
         try {
           const res = await fetch('/api/auth/verify-pin', {
             method: 'POST',
+            credentials: 'same-origin',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ scope: 'gate', pin })
           });
@@ -243,7 +237,6 @@
             err.classList.remove('hidden');
             return;
           }
-          sessionStorage.setItem(STORAGE_KEY, pin);
           hideLock();
           if (tParam) {
             document.getElementById('manual-ticket-input').value = tParam;
@@ -255,7 +248,10 @@
         }
       });
 
-      document.getElementById('lock-btn').addEventListener('click', showLock);
+      document.getElementById('lock-btn').addEventListener('click', async () => {
+        await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+        showLock();
+      });
 
       document.getElementById('manual-verify-form').addEventListener('submit', (e) => {
         e.preventDefault();

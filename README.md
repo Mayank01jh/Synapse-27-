@@ -1,8 +1,7 @@
 # SYNAPSE 2027 — Flagship Tech Fest Web & Registration Platform
 
 > **Initiated by:** VERVE Club, IILM University, Gurugram  
-> **Designed & Developed by:** Mayank  
-> **Stack:** Node.js (Express) · Native `node:sqlite` (`synapse.db`) · Nodemailer · QRCode · Tailwind CSS · Three.js
+> **Stack:** Node.js (Express) · MongoDB (Full Registrations, Payments, Check-ins, Audit Logs) · PostgreSQL (Minimal Roster: Name, Date, Contact, College/University) · Nodemailer · QRCode · Tailwind CSS
 
 ## Features
 

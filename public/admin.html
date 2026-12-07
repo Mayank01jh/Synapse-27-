@@ -120,20 +120,14 @@
   </main>
 
   <footer class="border-t-2 border-slate-900 bg-white py-5 text-center font-mono text-xs text-slate-600">
-    SYNAPSE '27 • Initiated by VERVE Club, IILM University | Site by Mayank
+    SYNAPSE '27 • Initiated by VERVE Club, IILM University, Gurugram
   </footer>
 
   <script>
     'use strict';
-    const STORAGE_KEY = 'synapse_admin_pin';
     const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-    function getPin() {
-      return sessionStorage.getItem(STORAGE_KEY) || '';
-    }
-
     function showLock() {
-      sessionStorage.removeItem(STORAGE_KEY);
       document.getElementById('pin-overlay').classList.remove('hidden');
       document.getElementById('pin-input').value = '';
       document.getElementById('pin-input').focus();
@@ -144,12 +138,6 @@
     }
 
     async function loadAdminData() {
-      const pin = getPin();
-      if (!pin) {
-        showLock();
-        return;
-      }
-
       const errBox = document.getElementById('admin-error');
       errBox.classList.add('hidden');
 
@@ -163,16 +151,16 @@
         if (track) qs.set('track', track);
         if (status) qs.set('status', status);
 
-        const headers = { 'x-admin-token': pin };
         const [statsRes, regsRes] = await Promise.all([
-          fetch('/api/admin/stats', { headers }),
-          fetch(`/api/admin/registrations?${qs.toString()}`, { headers })
+          fetch('/api/admin/stats', { credentials: 'same-origin' }),
+          fetch(`/api/admin/registrations?${qs.toString()}`, { credentials: 'same-origin' })
         ]);
 
         if (statsRes.status === 401 || regsRes.status === 401) {
           showLock();
           return;
         }
+        hideLock();
 
         const stats = await statsRes.json();
         const regs = await regsRes.json();
@@ -231,12 +219,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      if (getPin()) {
-        hideLock();
-        loadAdminData();
-      } else {
-        showLock();
-      }
+      loadAdminData();
 
       document.getElementById('pin-form').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -247,6 +230,7 @@
         try {
           const res = await fetch('/api/auth/verify-pin', {
             method: 'POST',
+            credentials: 'same-origin',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ scope: 'admin', pin })
           });
@@ -256,7 +240,6 @@
             err.classList.remove('hidden');
             return;
           }
-          sessionStorage.setItem(STORAGE_KEY, pin);
           hideLock();
           loadAdminData();
         } catch {
@@ -265,14 +248,15 @@
         }
       });
 
-      document.getElementById('lock-btn').addEventListener('click', showLock);
+      document.getElementById('lock-btn').addEventListener('click', async () => {
+        await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+        showLock();
+      });
       document.getElementById('refresh-btn').addEventListener('click', loadAdminData);
       document.getElementById('filter-q').addEventListener('input', loadAdminData);
       document.getElementById('filter-track').addEventListener('change', loadAdminData);
       document.getElementById('filter-status').addEventListener('change', loadAdminData);
       document.getElementById('export-csv-btn').addEventListener('click', async () => {
-        const pin = getPin();
-        if (!pin) return showLock();
         const q = document.getElementById('filter-q').value.trim();
         const track = document.getElementById('filter-track').value;
         const status = document.getElementById('filter-status').value;
@@ -282,7 +266,7 @@
         if (status) qs.set('status', status);
 
         const res = await fetch(`/api/admin/registrations?${qs.toString()}`, {
-          headers: { 'x-admin-token': pin }
+          credentials: 'same-origin'
         });
         if (!res.ok) return showLock();
         const blob = await res.blob();

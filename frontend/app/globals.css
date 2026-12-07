@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "@fontsource-variable/anek-latin/wdth.css";
+@import "@fontsource-variable/hanken-grotesk";
+
+@theme {
+  --font-display: "Anek Latin Variable", "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-ink: #14213d;
+  --color-ink-2: #44526f;
+  --color-ink-3: #6b7893;
+  --color-paper: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-line: #d8dee8;
+  --color-line-2: #e8ecf3;
+  --color-wash: #e6ebf6;
+  --color-marigold: #f2a900;
+  --color-marigold-deep: #d99500;
+  --color-marigold-soft: #fff3d1;
+  --color-teal: #0b7a75;
+  --color-teal-soft: #dcf1ef;
+  --color-vermilion: #c8372d;
+  --color-vermilion-soft: #fbe4e1;
+  --color-amber-ink: #7a5600;
+
+  --radius-slip: 6px;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-paper);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "tnum" 0;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 88;
+  letter-spacing: -0.02em;
+}
+
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--color-marigold);
+  color: var(--color-ink);
+}
+
+/* The deal slip: a ticket stub with a perforated edge. Used wherever money is split. */
+.slip {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-slip);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+
+.perforation {
+  height: 0;
+  border-top: 2px dashed var(--color-line);
+  position: relative;
+  margin: 0 -1px;
+}
+.perforation::before,
+.perforation::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 1px solid var(--color-ink);
+}
+.perforation::before { left: -11px; clip-path: inset(0 0 0 50%); }
+.perforation::after { right: -11px; clip-path: inset(0 50% 0 0); }
+
+.hatch {
+  background-image: repeating-linear-gradient(135deg, transparent 0 7px, color-mix(in srgb, var(--color-ink) 7%, transparent) 7px 8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes settle {
+  from { transform: translateY(6px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.settle { animation: settle 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+dialog::backdrop { background: rgb(20 33 61 / 0.55); }
