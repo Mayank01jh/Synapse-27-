@@ -122,27 +122,36 @@ async function initMongo() {
   if (mongoDb) return { mode: 'mongodb', db: mongoDb };
   const uri = process.env.MONGODB_URI;
 
-  if (uri) {
-    mongoClient = new MongoClient(uri, {
-      maxPoolSize: Number(process.env.MONGO_MAX_POOL || 20),
-      serverSelectionTimeoutMS: 4000,
-      connectTimeoutMS: 4000
-    });
-    await mongoClient.connect();
-    const dbName = process.env.MONGODB_DB || 'synapse2027';
-    mongoDb = mongoClient.db(dbName);
+  if (uri && process.env.MONGO_STORE_PATH !== ':memory:') {
+    try {
+      mongoClient = new MongoClient(uri, {
+        maxPoolSize: Number(process.env.MONGO_MAX_POOL || 20),
+        serverSelectionTimeoutMS: 4000,
+        connectTimeoutMS: 4000
+      });
+      await mongoClient.connect();
+      const dbName = process.env.MONGODB_DB || 'synapse2027';
+      mongoDb = mongoClient.db(dbName);
 
-    // Ensure indexes for fast queries & uniqueness
-    await mongoDb.collection('registrations').createIndex({ ticketId: 1 }, { unique: true });
-    await mongoDb.collection('registrations').createIndex({ email: 1, eventId: 1 });
-    await mongoDb.collection('registrations').createIndex({ deletedAt: 1 });
-    await mongoDb.collection('payments').createIndex({ paymentId: 1 }, { unique: true });
-    await mongoDb.collection('payments').createIndex({ ticketId: 1 });
-    await mongoDb.collection('checkins').createIndex({ ticketId: 1 }, { unique: true });
-    await mongoDb.collection('audit_logs').createIndex({ createdAt: -1 });
-    await mongoDb.collection('idempotency_keys').createIndex({ key: 1 }, { unique: true });
+      // Ensure indexes for fast queries & uniqueness
+      await mongoDb.collection('registrations').createIndex({ ticketId: 1 }, { unique: true });
+      await mongoDb.collection('registrations').createIndex({ email: 1, eventId: 1 });
+      await mongoDb.collection('registrations').createIndex({ deletedAt: 1 });
+      await mongoDb.collection('payments').createIndex({ paymentId: 1 }, { unique: true });
+      await mongoDb.collection('payments').createIndex({ ticketId: 1 });
+      await mongoDb.collection('checkins').createIndex({ ticketId: 1 }, { unique: true });
+      await mongoDb.collection('audit_logs').createIndex({ createdAt: -1 });
+      await mongoDb.collection('idempotency_keys').createIndex({ key: 1 }, { unique: true });
 
-    return { mode: 'mongodb', db: mongoDb };
+      return { mode: 'mongodb', db: mongoDb };
+    } catch (err) {
+      console.warn('MongoDB Atlas unavailable, falling back to local store:', err.code || err.message);
+      if (mongoClient) {
+        await mongoClient.close().catch(() => {});
+        mongoClient = null;
+      }
+      mongoDb = null;
+    }
   }
 
   loadFallback();

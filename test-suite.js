@@ -58,6 +58,7 @@ test('2. Security headers, CSP, API version, Cache-Control, RateLimit headers', 
   assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
   assert.equal(res.headers.get('x-frame-options'), 'SAMEORIGIN');
   assert.equal(res.headers.get('x-api-version'), '2.0.0');
+  assert.ok(res.headers.get('x-request-id'));
   assert.match(res.headers.get('cache-control'), /no-store/);
   assert.ok(res.headers.get('content-security-policy'));
   assert.ok(res.headers.get('ratelimit-limit'));
@@ -273,4 +274,23 @@ test('7. Admin endpoints enforce PIN/HttpOnly cookie, return stats, CSV & Postgr
   });
   assert.equal(csvRes.status, 200);
   assert.match(csvRes.headers.get('content-type'), /text\/csv/);
+
+  // Verify CSV formula injection guard
+  const formulaReg = await fetch(`${baseUrl}/api/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      fullName: '=CMD|calc!A0',
+      email: 'csv.guard@iilm.edu',
+      phone: '+91 9876543219',
+      college: '+IILM',
+      eventId: 'hackathon-6h'
+    })
+  });
+  assert.equal(formulaReg.status, 201);
+  const csv2 = await (await fetch(`${baseUrl}/api/admin/registrations?format=csv`, {
+    headers: { 'x-admin-token': '123001' }
+  })).text();
+  assert.ok(csv2.includes("'=CMD|calc!A0"));
+  assert.ok(csv2.includes("'+IILM"));
 });

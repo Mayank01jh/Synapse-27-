@@ -207,6 +207,14 @@
       const params = new URLSearchParams(window.location.search);
       const tParam = params.get('ticket');
 
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted) {
+          fetch('/api/verify/SYN27-00000000', { credentials: 'same-origin' })
+            .then((r) => { if (r.status === 401) showLock(); })
+            .catch(showLock);
+        }
+      });
+
       if (tParam) {
         document.getElementById('manual-ticket-input').value = tParam;
         verifyTicket(tParam);

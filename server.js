@@ -3,6 +3,7 @@
 require('dotenv').config();
 
 const path = require('node:path');
+const crypto = require('node:crypto');
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
@@ -38,7 +39,9 @@ const {
   requireGatePin,
   encryptField,
   maskEmail,
-  maskPhone
+  maskPhone,
+  stripControlChars,
+  stripProtoKeys
 } = require('./server/security');
 
 const app = express();
@@ -102,12 +105,20 @@ app.use(
   })
 );
 
-// 3. Payload Size Cap (16kb)
+// 3. Payload Size Cap (16kb) & Prototype Pollution Guard (#55, #147)
 app.use(express.json({ limit: '16kb' }));
 app.use(express.urlencoded({ extended: false, limit: '16kb' }));
+app.use((req, _res, next) => {
+  if (req.body && typeof req.body === 'object') {
+    req.body = stripProtoKeys(req.body);
+  }
+  next();
+});
 
-// 4. API Version & Cache Headers (Checklist #28, #36)
-app.use('/api', (_req, res, next) => {
+// 4. Correlation ID, API Version & Cache Headers (Checklist #28, #36, #57)
+app.use('/api', (req, res, next) => {
+  const reqId = stripControlChars(req.get('x-request-id') || '') || crypto.randomUUID();
+  res.setHeader('X-Request-ID', reqId);
   res.setHeader('X-API-Version', '2.0.0');
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
   next();
@@ -814,7 +825,14 @@ app.get('/api/admin/registrations', adminLimiter, requireAdminKey, async (req, r
     });
 
     if (format === 'csv') {
-      const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const csvEscape = (v) => {
+        let s = String(v ?? '');
+        // Prevent CSV Formula Injection / DDE attacks (Checklist #137)
+        if (/^[=+\-@\t\r]/.test(s)) {
+          s = `'${s}`;
+        }
+        return `"${s.replace(/"/g, '""')}"`;
+      };
       const headers = [
         'Ticket ID',
         'Full Name',

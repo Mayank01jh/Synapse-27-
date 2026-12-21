@@ -309,6 +309,10 @@
     document.addEventListener('DOMContentLoaded', () => {
       loadAdminData();
 
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted) loadAdminData();
+      });
+
       document.getElementById('pin-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const err = document.getElementById('pin-error');

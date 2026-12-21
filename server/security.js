@@ -149,6 +149,22 @@ function maskPhone(phone) {
   return s.length > 4 ? `${'*'.repeat(s.length - 4)}${s.slice(-4)}` : '****';
 }
 
+// --- Log Injection & Prototype Pollution Guards (Checklist #147, #181) ---
+function stripControlChars(value) {
+  return String(value ?? '').replace(/[\r\n\x00-\x1f\x7f]/g, ' ');
+}
+
+function stripProtoKeys(obj) {
+  if (!obj || typeof obj !== 'object') return obj;
+  if (Array.isArray(obj)) return obj.map(stripProtoKeys);
+  const clean = {};
+  for (const [k, v] of Object.entries(obj)) {
+    if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue;
+    clean[k] = stripProtoKeys(v);
+  }
+  return clean;
+}
+
 module.exports = {
   TICKET_ID_REGEX,
   VALID_TRACKS,
@@ -170,5 +186,7 @@ module.exports = {
   requireGatePin,
   encryptField,
   maskEmail,
-  maskPhone
+  maskPhone,
+  stripControlChars,
+  stripProtoKeys
 };

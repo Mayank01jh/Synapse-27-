@@ -871,7 +871,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('register-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const errBox = document.getElementById('reg-error');
+    const submitBtn = e.target.querySelector('button[type="submit"]');
     errBox.classList.add('hidden');
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.dataset.origText = submitBtn.textContent;
+      submitBtn.textContent = 'PROCESSING...';
+    }
 
     const fd = new FormData(e.target);
     const ev = allEvents.find((item) => item.id === fd.get('eventId'));
@@ -890,7 +896,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       teamMembers: fd.get('teamMembers'),
       stayNights: Number.parseInt(fd.get('stayNights') || '0', 10) || 0,
       snackBreakfast: Boolean(fd.get('snackBreakfast')),
-      lunchDinner: Boolean(fd.get('lunchDinner'))
+      lunchDinner: Boolean(fd.get('lunchDinner')),
+      website: fd.get('website'),
+      consentAccepted: Boolean(fd.get('consentAccepted'))
     };
 
     try {
@@ -910,14 +918,23 @@ document.addEventListener('DOMContentLoaded', async () => {
     } catch {
       errBox.textContent = 'Network error while submitting registration.';
       errBox.classList.remove('hidden');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitBtn.dataset.origText || 'PROCEED TO PAYMENT →';
+      }
     }
   });
 
-  document.getElementById('confirm-payment-btn')?.addEventListener('click', async () => {
+  document.getElementById('confirm-payment-btn')?.addEventListener('click', async (e) => {
     if (!pendingCheckout) return;
+    const btn = e.currentTarget;
     const errBox = document.getElementById('pay-error');
     errBox.classList.add('hidden');
     const txRef = document.getElementById('pay-tx-ref')?.value || '';
+    btn.disabled = true;
+    btn.dataset.origText = btn.textContent;
+    btn.textContent = 'CONFIRMING...';
 
     try {
       const res = await fetch('/api/payment/confirm', {
@@ -945,6 +962,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     } catch {
       errBox.textContent = 'Network error while confirming payment.';
       errBox.classList.remove('hidden');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = btn.dataset.origText || 'AUTHORIZE & GENERATE TICKET';
     }
   });
 
