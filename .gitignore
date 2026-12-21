@@ -8,3 +8,4 @@ synapse.db-shm
 *.db
 *.log
 .DS_Store
+.vercel

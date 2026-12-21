@@ -2,6 +2,15 @@
 
 require('dotenv').config();
 
+if (process.env.VERCEL) {
+  if (!process.env.MONGO_STORE_PATH) {
+    process.env.MONGO_STORE_PATH = '/tmp/mongo-store.json';
+  }
+  if (!process.env.PG_FALLBACK_PATH) {
+    process.env.PG_FALLBACK_PATH = '/tmp/pg-roster.db';
+  }
+}
+
 const path = require('node:path');
 const crypto = require('node:crypto');
 const express = require('express');
@@ -47,6 +56,28 @@ const {
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || '127.0.0.1';
+
+let dbInitPromise = null;
+function ensureDbInitialized() {
+  if (!dbInitPromise) {
+    dbInitPromise = Promise.all([initMongo(), initPostgres()]).catch((err) => {
+      dbInitPromise = null;
+      throw err;
+    });
+  }
+  return dbInitPromise;
+}
+
+if (process.env.VERCEL) {
+  app.use(async (_req, _res, next) => {
+    try {
+      await ensureDbInitialized();
+      next();
+    } catch (err) {
+      next(err);
+    }
+  });
+}
 
 // Feature flags / kill switches (Checklist #20)
 const REGISTRATION_OPEN = process.env.REGISTRATION_OPEN !== 'false';
@@ -954,4 +985,10 @@ if (require.main === module) {
   });
 }
 
-module.exports = { app, initMongo, initPostgres, closeMongo, closePostgres };
+app.app = app;
+app.initMongo = initMongo;
+app.initPostgres = initPostgres;
+app.closeMongo = closeMongo;
+app.closePostgres = closePostgres;
+
+module.exports = app;

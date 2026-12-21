@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SYNAPSE '27 — VERVE Club | IILM University, Gurugram</title>
-  <meta name="description" content="Flagship inter-college technical &amp; innovation festival of IILM University, Gurugram (19–20 Jan 2027). Register for 13 competitions, Hackathon, CTF, and campus stay/meals." />
-  <meta property="og:title" content="SYNAPSE '27 — VERVE Club | IILM University, Gurugram" />
-  <meta property="og:description" content="19–20 January 2027 • 13 Official Competitions, 6-Hour Hackathon, CTF, Prompt Wars &amp; Tech Expo at IILM University, Gurugram." />
+  <title>360° SPRINT — Build Full-Circle in 360 Minutes | VERVE Club, IILM University</title>
+  <meta name="description" content="360° Sprint is a fast-paced, 6-hour offline hackathon hosted at IILM University, Gurugram — Build Full-Circle in 360 Minutes." />
+  <meta property="og:title" content="360° SPRINT — Build Full-Circle in 360 Minutes | VERVE Club, IILM University" />
+  <meta property="og:description" content="6-hour offline hackathon at IILM University, Gurugram (20 Jan 2027). Build full-circle from raw idea to working prototype in 360 minutes." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,7 +22,7 @@
     </div>
   </noscript>
   <!-- Full-Screen Hacker Intro Overlay -->
-  <div id="hacker-intro-overlay" class="no-print fixed inset-0 z-[100] bg-[#070b14] text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6 overflow-hidden">
+  <div id="hacker-intro-overlay" class="no-print fixed inset-0 z-[100] bg-[#070b14] text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6 overflow-y-auto overflow-x-hidden">
     <canvas id="intro-matrix-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-35" aria-hidden="true"></canvas>
     <div class="intro-scanlines" aria-hidden="true"></div>
 
@@ -30,7 +30,7 @@
       <div class="w-full flex items-center justify-between gap-3 font-mono text-xs">
         <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#ccff00] text-slate-900 border-2 border-slate-900 font-bold">
           <span class="w-2.5 h-2.5 bg-[#ef4444] inline-block live-dot"></span>
-          <span>BREACH // SYNAPSE_27_MAINFRAME</span>
+          <span>BREACH // 360_SPRINT_MAINFRAME</span>
         </div>
         <button
           id="skip-intro-btn"
@@ -68,49 +68,74 @@
   <!-- Top Telemetry Ticker -->
   <div class="no-print bg-white text-slate-900 font-mono text-xs font-bold py-1.5 overflow-hidden border-b-2 border-slate-900">
     <div class="marquee-track items-center">
-      <span class="px-2 py-0.5 bg-[#ef4444] text-white border border-slate-900">SYNAPSE '27 // 19–20 JAN 2027</span>
+      <span class="px-2 py-0.5 bg-[#ef4444] text-white border border-slate-900">360° SPRINT // BUILD FULL-CIRCLE IN 360 MINUTES</span>
       <span class="px-2 py-0.5 bg-[#2563eb] text-white border border-slate-900">VERVE CLUB • IILM UNIVERSITY GURUGRAM</span>
-      <span class="px-2 py-0.5 bg-[#16a34a] text-white border border-slate-900">13 COMPETITIONS • 8AM–8PM</span>
-      <span class="px-2 py-0.5 bg-[#ccff00] text-slate-900 border border-slate-900">19–20 JAN 2027 • GURUGRAM</span>
-      <span class="px-2 py-0.5 bg-[#ef4444] text-white border border-slate-900">SYNAPSE '27 // 19–20 JAN 2027</span>
+      <span class="px-2 py-0.5 bg-[#16a34a] text-white border border-slate-900">6-HOUR OFFLINE HACKATHON • 360 MIN</span>
+      <span class="px-2 py-0.5 bg-[#ccff00] text-slate-900 border border-slate-900">20 JAN 2027 • IILM GURUGRAM</span>
+      <span class="px-2 py-0.5 bg-[#ef4444] text-white border border-slate-900">360° SPRINT // BUILD FULL-CIRCLE IN 360 MINUTES</span>
       <span class="px-2 py-0.5 bg-[#2563eb] text-white border border-slate-900">VERVE CLUB • IILM UNIVERSITY GURUGRAM</span>
-      <span class="px-2 py-0.5 bg-[#16a34a] text-white border border-slate-900">13 COMPETITIONS • 8AM–8PM</span>
-      <span class="px-2 py-0.5 bg-[#ccff00] text-slate-900 border border-slate-900">19–20 JAN 2027 • GURUGRAM</span>
-      <span class="px-2 py-0.5 bg-[#ef4444] text-white border border-slate-900">SYNAPSE '27 // 19–20 JAN 2027</span>
+      <span class="px-2 py-0.5 bg-[#16a34a] text-white border border-slate-900">6-HOUR OFFLINE HACKATHON • 360 MIN</span>
+      <span class="px-2 py-0.5 bg-[#ccff00] text-slate-900 border border-slate-900">20 JAN 2027 • IILM GURUGRAM</span>
+      <span class="px-2 py-0.5 bg-[#ef4444] text-white border border-slate-900">360° SPRINT // BUILD FULL-CIRCLE IN 360 MINUTES</span>
       <span class="px-2 py-0.5 bg-[#2563eb] text-white border border-slate-900">VERVE CLUB • IILM UNIVERSITY GURUGRAM</span>
-      <span class="px-2 py-0.5 bg-[#16a34a] text-white border border-slate-900">13 COMPETITIONS • 8AM–8PM</span>
-      <span class="px-2 py-0.5 bg-[#ccff00] text-slate-900 border border-slate-900">19–20 JAN 2027 • GURUGRAM</span>
-      <span class="px-2 py-0.5 bg-[#ef4444] text-white border border-slate-900">SYNAPSE '27 // 19–20 JAN 2027</span>
+      <span class="px-2 py-0.5 bg-[#16a34a] text-white border border-slate-900">6-HOUR OFFLINE HACKATHON • 360 MIN</span>
+      <span class="px-2 py-0.5 bg-[#ccff00] text-slate-900 border border-slate-900">20 JAN 2027 • IILM GURUGRAM</span>
+      <span class="px-2 py-0.5 bg-[#ef4444] text-white border border-slate-900">360° SPRINT // BUILD FULL-CIRCLE IN 360 MINUTES</span>
       <span class="px-2 py-0.5 bg-[#2563eb] text-white border border-slate-900">VERVE CLUB • IILM UNIVERSITY GURUGRAM</span>
-      <span class="px-2 py-0.5 bg-[#16a34a] text-white border border-slate-900">13 COMPETITIONS • 8AM–8PM</span>
-      <span class="px-2 py-0.5 bg-[#ccff00] text-slate-900 border border-slate-900">19–20 JAN 2027 • GURUGRAM</span>
+      <span class="px-2 py-0.5 bg-[#16a34a] text-white border border-slate-900">6-HOUR OFFLINE HACKATHON • 360 MIN</span>
+      <span class="px-2 py-0.5 bg-[#ccff00] text-slate-900 border border-slate-900">20 JAN 2027 • IILM GURUGRAM</span>
     </div>
   </div>
 
   <!-- Navbar -->
   <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-slate-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#" class="flex items-center gap-3">
-        <span class="px-2.5 py-1 bg-[#ccff00] text-slate-900 border-2 border-slate-900 font-mono font-bold text-sm tracking-tight">SYN27</span>
-        <span class="font-bold tracking-tight text-lg text-slate-900">SYNAPSE <span class="bg-[#ccff00] px-1 border border-slate-900">'27</span></span>
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 min-h-[4.25rem] sm:h-20 py-2 sm:py-0 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#" class="flex items-center gap-1.5 sm:gap-2 font-bold tracking-tight text-sm sm:text-lg text-slate-900 shrink-0">
+        <span>360 DEGREE</span>
+        <span class="bg-[#ccff00] px-1 sm:px-1.5 py-0.5 border-2 border-slate-900">SPRINT</span>
       </a>
-      <nav class="hidden md:flex items-center gap-6 text-sm font-mono text-slate-700 font-semibold">
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-mono text-slate-700 font-semibold">
         <a href="#about" class="hover:text-indigo-600">ABOUT</a>
-        <a href="#tracks" class="hover:text-indigo-600">EVENTS</a>
+        <a href="#about-hackathon" class="hover:text-indigo-600">HACKATHON</a>
         <a href="#schedule" class="hover:text-indigo-600">SCHEDULE</a>
         <a href="#coordination" class="hover:text-indigo-600">TEAM</a>
         <a href="#faq" class="hover:text-indigo-600">FAQ</a>
       </nav>
-      <div class="flex items-center gap-2">
-        <button id="open-lookup-btn" class="brutal-btn-blue px-3 py-2 text-xs font-mono">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="cyber-mode-btn" type="button" class="brutal-btn-outline px-2 sm:px-2.5 py-1.5 sm:py-2 text-[10px] sm:text-xs font-mono whitespace-nowrap" title="Toggle Cyber Dark Mode">
+          ☾ CYBER
+        </button>
+        <button id="open-lookup-btn" class="brutal-btn-blue px-2 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs font-mono whitespace-nowrap">
           FIND PASS
         </button>
-        <button id="open-register-nav" class="brutal-btn px-4 py-2 text-xs font-mono">
+        <button id="open-register-nav" type="button" class="brutal-btn px-2.5 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs font-mono whitespace-nowrap">
           REGISTER
         </button>
+        <a href="#" class="sprint-circle-logo shrink-0" data-sprint-logo aria-label="360° Sprint Logo"></a>
       </div>
     </div>
+    <!-- Mobile & Tablet Quick Nav (iPhone / iPad) -->
+    <nav class="lg:hidden border-t border-slate-200 px-3 py-1.5 flex items-center gap-4 overflow-x-auto text-[11px] font-mono text-slate-700 font-semibold" aria-label="Mobile navigation">
+      <a href="#about" class="shrink-0 hover:text-indigo-600">ABOUT</a>
+      <a href="#about-hackathon" class="shrink-0 hover:text-indigo-600">HACKATHON</a>
+      <a href="#schedule" class="shrink-0 hover:text-indigo-600">SCHEDULE</a>
+      <a href="#coordination" class="shrink-0 hover:text-indigo-600">TEAM</a>
+      <a href="#faq" class="shrink-0 hover:text-indigo-600">FAQ</a>
+    </nav>
   </header>
+  <div id="cyber-cursor" class="cyber-cursor no-print hidden md:block is-hidden" aria-hidden="true">
+    <svg viewBox="0 0 24 24" class="w-full h-full drop-shadow-[2px_2px_0_#0f172a]">
+      <polygon points="3,2 20,11 12,13 9,21" fill="#ccff00" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <!-- Desktop Section HUD -->
+  <nav id="section-hud" class="section-hud no-print" aria-label="Section progress">
+    <a href="#about" data-hud="about" class="hud-dot is-active"><span>01 ABOUT</span><span class="hud-dot-box"></span></a>
+    <a href="#about-hackathon" data-hud="about-hackathon" class="hud-dot"><span>02 SPRINT</span><span class="hud-dot-box"></span></a>
+    <a href="#schedule" data-hud="schedule" class="hud-dot"><span>03 FLOW</span><span class="hud-dot-box"></span></a>
+    <a href="#coordination" data-hud="coordination" class="hud-dot"><span>04 TEAM</span><span class="hud-dot-box"></span></a>
+  </nav>
 
   <main class="flex-1">
     <!-- Hero & Kinetic Broadsheet -->
@@ -120,40 +145,46 @@
         <div class="lg:col-span-7 relative z-10">
           <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 bg-[#ccff00] border-2 border-slate-900 font-mono text-xs font-bold text-slate-900 mb-6">
             <span class="w-2.5 h-2.5 bg-red-600 inline-block live-dot"></span>
-            <span>19–20 JANUARY 2027 (TENTATIVE) • 8:00 AM – 6:00 PM</span>
+            <span>20 JANUARY 2027 • 8:00 AM – 7:00 PM • IILM UNIVERSITY, GURUGRAM</span>
             <span class="text-slate-600">|</span>
             <span class="text-blue-700">VERVE CLUB • IILM UNIVERSITY</span>
           </div>
-          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[0.95] uppercase text-slate-900">
-            <span id="hero-glitch-title" class="glitch-title">SYNAPSE '27</span><br />
-            <span class="bg-[#ccff00] px-2 border-2 border-slate-900 inline-block my-1">INNOVATE.</span>
-            <span class="text-[#2563eb]">BUILD.</span><br />
-            <span class="text-[#ef4444]">COMPETE.</span>
+          <h1 class="text-3xl sm:text-5xl lg:text-7xl font-bold tracking-tight leading-[0.98] uppercase text-slate-900 break-words">
+            <span id="hero-glitch-title" class="glitch-title sprint-title-anim">360 DEGREE SPRINT</span><br />
+            <span class="sprint-tagline-badge bg-[#ccff00] px-2 sm:px-2.5 py-0.5 border-2 border-slate-900 inline-block my-1.5 text-xl sm:text-4xl lg:text-5xl text-slate-900">Build Full-Circle in 360 Minutes.<span class="icon-cursor-blink inline-block w-2 h-5 sm:h-8 bg-slate-900 align-middle ml-1.5"></span></span>
           </h1>
           <p class="mt-6 text-slate-700 text-lg max-w-2xl leading-relaxed">
             The flagship inter-college technical &amp; innovation festival of <strong>IILM University, Gurugram</strong>.
             Organized collaboratively by all technical clubs led by <strong>VERVE IILM</strong> — bringing together student innovators, developers, hardware engineers, and entrepreneurs.
           </p>
           <div class="mt-8 flex flex-wrap gap-4">
-            <button id="hero-register-btn" class="brutal-btn-red px-6 py-3.5 text-sm font-mono">
-              CLAIM YOUR PASS →
+            <button type="button" data-round1-register class="brutal-btn px-6 py-3.5 text-sm font-mono">
+              REGISTER ROUND 1 (UNSTOP) →
             </button>
-            <a href="#tracks" class="brutal-btn-green px-6 py-3.5 text-sm font-mono">
-              EXPLORE 14 EVENTS
+            <button id="hero-register-btn" type="button" class="brutal-btn-red px-6 py-3.5 text-sm font-mono inline-flex items-center gap-2" title="Round 2 Passes Open on 11 Jan 2027">
+              <svg viewBox="0 0 24 24" class="pass-lock-svg" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" class="pass-lock-shackle"></path>
+                <rect x="4" y="11" width="16" height="10" rx="2" fill="#ccff00" stroke="#0f172a"></rect>
+                <circle cx="12" cy="16" r="1.4" fill="#0f172a" stroke="none"></circle>
+              </svg>
+              <span>CLAIM YOUR PASS (11 JAN)</span>
+            </button>
+            <a href="#about-hackathon" class="brutal-btn-green px-6 py-3.5 text-sm font-mono">
+              ABOUT THE HACKATHON
             </a>
           </div>
           <div class="mt-12 grid grid-cols-2 sm:grid-cols-3 gap-4">
             <div class="p-4 bg-white border-2 border-slate-900 shadow-[4px_4px_0_#2563eb,4px_4px_0_2px_#0f172a]">
-              <div class="text-2xl font-bold text-[#2563eb]">2 DAYS</div>
-              <div class="font-mono text-xs text-slate-600 mt-1">19–20 JAN 2027</div>
+              <div class="text-2xl font-bold text-[#2563eb]">360 MIN</div>
+              <div class="font-mono text-xs text-slate-600 mt-1">6-HOUR SPRINT</div>
             </div>
             <div class="p-4 bg-white border-2 border-slate-900 shadow-[4px_4px_0_#ef4444,4px_4px_0_2px_#0f172a]">
-              <div class="text-2xl font-bold text-[#ef4444]">14</div>
-              <div class="font-mono text-xs text-slate-600 mt-1">OFFICIAL EVENTS</div>
+              <div class="text-2xl font-bold text-[#ef4444]">OFFLINE</div>
+              <div class="font-mono text-xs text-slate-600 mt-1">IILM GURUGRAM</div>
             </div>
             <div class="p-4 bg-white border-2 border-slate-900 shadow-[4px_4px_0_#16a34a,4px_4px_0_2px_#0f172a] col-span-2 sm:col-span-1">
-              <div class="text-2xl font-bold text-[#16a34a]">8AM–8PM</div>
-              <div class="font-mono text-xs text-slate-600 mt-1">CAMPUS TIMINGS</div>
+              <div class="text-2xl font-bold text-[#16a34a]">LIVE DEMO</div>
+              <div class="font-mono text-xs text-slate-600 mt-1">PITCH-READY BUILD</div>
             </div>
           </div>
         </div>
@@ -168,7 +199,7 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-[#ef4444] inline-block"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-[#ccff00] inline-block"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-[#16a34a] inline-block"></span>
-                <span class="ml-2 text-[#ccff00] font-bold">root@synapse27:~#</span>
+                <span class="ml-2 text-[#ccff00] font-bold">root@360sprint:~#</span>
               </div>
               <button
                 id="overclock-btn"
@@ -187,10 +218,10 @@
           <div class="w-full max-w-md border-2 border-slate-900 bg-white shadow-[6px_6px_0_#2563eb,6px_6px_0_2px_#0f172a] p-4 space-y-3 relative z-20">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono text-[11px] font-bold text-slate-900 bg-[#ccff00] px-2 py-0.5 border border-slate-900">
-                DOORS OPEN IN
+                PASSES OPEN IN
               </span>
               <span class="font-mono text-[11px] font-bold text-[#ef4444]">
-                19 JAN 2027 • 08:00 IST
+                11 JAN 2027 • 08:00 IST
               </span>
             </div>
 
@@ -224,7 +255,7 @@
           <div class="font-mono text-xs font-bold text-indigo-600 uppercase tracking-widest mb-2">01 // INSTITUTIONAL INITIATIVE</div>
           <h2 class="text-3xl font-bold uppercase text-slate-900">Initiated by VERVE Club, IILM University</h2>
           <p class="mt-4 text-slate-700 leading-relaxed">
-            SYNAPSE '27 is a unified institutional initiative jointly organized by all technical clubs of IILM University, Gurugram, led by <strong>VERVE IILM</strong>. Designed for BTech students and invited colleges across Delhi-NCR, it fosters problem-solving, teamwork, and hands-on learning.
+            360 Degree Sprint — <em>"Build Full-Circle in 360 Minutes."</em> is a unified institutional initiative jointly organized by all technical clubs of IILM University, Gurugram, led by <strong>VERVE IILM</strong>. Designed for BTech students and invited colleges across Delhi-NCR, it fosters problem-solving, teamwork, and hands-on learning.
           </p>
           <div class="mt-4 p-3 bg-[#ccff00] border-2 border-slate-900 font-mono text-xs font-bold text-slate-900">
             <strong>VENUES:</strong> Auditorium • Café 3 • New Building Classes • Lawn Area
@@ -233,19 +264,19 @@
         <div class="md:col-span-7 grid sm:grid-cols-3 gap-4">
           <div class="brutal-card card-blue p-5 border-t-4 border-t-[#2563eb] reveal-up">
             <div id="cartoon-day1" class="mb-2"></div>
-            <div class="font-mono text-xs font-bold text-[#2563eb]">DAY 1 • 19 JAN</div>
-            <div class="font-bold text-lg mt-1">Innovation &amp; Competition</div>
-            <p class="text-xs text-slate-600 mt-2">Ganesh Vandana welcome, Prompt Wars (Hack2Skill), Capture The Flag (CTF), UI/UX Design, and Tech Quiz.</p>
+            <div class="font-mono text-xs font-bold text-[#2563eb]">01 // BUILD</div>
+            <div class="font-bold text-lg mt-1">6-Hour Offline Sprint</div>
+            <p class="text-xs text-slate-600 mt-2">Bring your laptop, pick a real-world problem statement, and ship a working prototype in 360 minutes.</p>
           </div>
           <div class="brutal-card card-green p-5 border-t-4 border-t-[#16a34a] reveal-up">
             <div id="cartoon-day2" class="mb-2"></div>
-            <div class="font-mono text-xs font-bold text-[#16a34a]">DAY 2 • 20 JAN</div>
-            <div class="font-bold text-lg mt-1">Hackathon &amp; Grand Finale</div>
-            <p class="text-xs text-slate-600 mt-2">6-Hour Software &amp; Hardware+ Hackathon, Tech Expo, Treasure Hunt, Workshops, Innovation Pitching &amp; JAM.</p>
+            <div class="font-mono text-xs font-bold text-[#16a34a]">02 // DEMO</div>
+            <div class="font-bold text-lg mt-1">Live Pitch &amp; Judging</div>
+            <p class="text-xs text-slate-600 mt-2">No endless slide decks without code—demo what you built live before the 360-minute clock hits zero.</p>
           </div>
           <div class="brutal-card card-red p-5 border-t-4 border-t-[#ef4444] reveal-up">
             <div id="cartoon-trophy" class="mb-2"></div>
-            <div class="font-mono text-xs font-bold text-[#ef4444]">EXTERNAL SECURITY</div>
+            <div class="font-mono text-xs font-bold text-[#ef4444]">03 // GATE PASS</div>
             <div class="font-bold text-lg mt-1">Verified Visitor Passes</div>
             <p class="text-xs text-slate-600 mt-2">Online pre-registration with valid College IDs and QR main-gate clearance in coordination with campus security.</p>
           </div>
@@ -253,99 +284,261 @@
       </div>
     </section>
 
-    <!-- Tracks & Filterable Events Directory -->
-    <section id="tracks" class="no-print py-16 border-b-2 border-slate-900 bg-white/50">
+    <!-- About the Hackathon Section -->
+    <section id="about-hackathon" class="no-print py-16 border-b-2 border-slate-900 bg-white/50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div>
-            <div class="font-mono text-xs font-bold text-indigo-600 uppercase tracking-widest mb-2">02 // OFFICIAL DIRECTORY</div>
-            <h2 class="text-3xl sm:text-4xl font-bold uppercase text-slate-900">Competitions &amp; Events</h2>
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <div class="font-mono text-xs font-bold text-indigo-600 uppercase tracking-widest mb-2">02 // ABOUT THE HACKATHON</div>
+              <h2 class="text-3xl sm:text-4xl font-bold uppercase text-slate-900">Build Full-Circle in 360 Minutes.</h2>
+            </div>
+
+            <div class="brutal-card p-6 sm:p-7 space-y-4 border-l-4 border-l-[#2563eb]">
+              <p class="text-slate-800 text-base sm:text-lg leading-relaxed font-medium">
+                360° Sprint is a fast-paced, 6-hour offline hackathon hosted at IILM University, Gurugram, designed to challenge student builders to go full-circle—from raw idea to a working, pitch-ready prototype—in just 360 minutes.
+              </p>
+              <p class="text-slate-700 text-base leading-relaxed">
+                No week-long drag, no endless slide decks without code. Whether you are a developer, designer, AI enthusiast, or problem-solver, this sprint is built to test your speed, execution, and ability to ship under pressure. Bring your laptop, rally your team, pick a real-world problem statement, and demo what you built live before the clock hits zero.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                id="hackathon-register-btn"
+                type="button"
+                class="brutal-btn px-5 py-3 text-xs font-mono"
+              >
+                REGISTER FOR 360° SPRINT →
+              </button>
+              <span class="px-3 py-2 bg-white border-2 border-slate-900 font-mono text-xs font-bold text-slate-900">
+                6 HOURS • ZERO FLUFF • 100% SHIPPING
+              </span>
+            </div>
           </div>
-          <input
-            id="event-search"
-            type="search"
-            placeholder="Search events, venues, formats..."
-            class="w-full md:w-72 px-4 py-2.5 bg-white border-2 border-slate-900 focus:border-indigo-600 outline-none font-mono text-xs text-slate-900"
-          />
+
+          <div class="lg:col-span-5 grid gap-4">
+            <div class="brutal-card card-blue p-5 border-t-4 border-t-[#2563eb] reveal-up">
+              <div class="font-mono text-xs font-bold text-[#2563eb]">PHASE 01 // IDEATE</div>
+              <h3 class="text-lg font-bold mt-1 text-slate-900">Pick a Real-World Problem</h3>
+              <p class="text-xs text-slate-600 mt-1.5">Rally your squad, lock onto a problem statement, and architect a focused MVP with zero wasted time.</p>
+            </div>
+            <div class="brutal-card card-green p-5 border-t-4 border-t-[#16a34a] reveal-up">
+              <div class="font-mono text-xs font-bold text-[#16a34a]">PHASE 02 // EXECUTE</div>
+              <h3 class="text-lg font-bold mt-1 text-slate-900">Code &amp; Ship in 360 Minutes</h3>
+              <p class="text-xs text-slate-600 mt-1.5">No endless slide decks without code—build a working prototype under real-time pressure with mentors on floor.</p>
+            </div>
+            <div class="brutal-card card-red p-5 border-t-4 border-t-[#ef4444] reveal-up">
+              <div class="font-mono text-xs font-bold text-[#ef4444]">PHASE 03 // PITCH</div>
+              <h3 class="text-lg font-bold mt-1 text-slate-900">Live Demo Before Zero</h3>
+              <p class="text-xs text-slate-600 mt-1.5">Present your working build live to judges before the 360-minute countdown hits zero.</p>
+            </div>
+          </div>
         </div>
 
-        <div class="mb-8 overflow-x-auto pb-2">
-          <div id="track-filter-bar" class="track-filter-bar font-mono text-xs uppercase">
-            <span id="track-pill-indicator" class="track-pill-indicator" aria-hidden="true"></span>
-            <button type="button" data-track="all" class="track-pill is-active px-3.5 py-2 text-slate-900">ALL TRACKS</button>
-            <button type="button" data-track="software" class="track-pill px-3.5 py-2 text-slate-700">SOFTWARE</button>
-            <button type="button" data-track="robotics" class="track-pill px-3.5 py-2 text-slate-700">ROBOTICS</button>
-            <button type="button" data-track="startup" class="track-pill px-3.5 py-2 text-slate-700">STARTUP</button>
-            <button type="button" data-track="cultural" class="track-pill px-3.5 py-2 text-slate-700">CULTURAL</button>
-            <button type="button" data-track="gaming" class="track-pill px-3.5 py-2 text-slate-700">GAMING</button>
+        <!-- Stages & Timelines + Eligibility + Rules -->
+        <div class="mt-12 pt-10 border-t-2 border-slate-900 space-y-8">
+          <div class="grid lg:grid-cols-2 gap-6">
+            <!-- Round 1 -->
+            <div class="brutal-card card-blue p-6 border-t-4 border-t-[#2563eb] space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-2.5 py-1 bg-[#2563eb] text-white border border-slate-900 font-mono text-xs font-bold">ROUND 1 // SCREENING</span>
+                <span class="px-2.5 py-1 bg-[#ccff00] text-slate-900 border border-slate-900 font-mono text-xs font-bold">ONLINE VIA UNSTOP</span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">Online PPT &amp; Idea Submission</h3>
+              <p class="text-sm text-slate-700">
+                <strong>What to Submit:</strong> A crisp 6-slide PDF deck (max 10 MB) outlining your problem statement, proposed solution, tech stack, and realistic 6-hour build plan.
+              </p>
+              <div class="p-2.5 bg-slate-100 border border-slate-900 font-mono text-xs text-slate-900">
+                <strong>FILE NAMING:</strong> <code>360Sprint_TrackName_TeamName.pdf</code>
+              </div>
+              <div>
+                <div class="font-mono text-xs font-bold text-[#2563eb] mb-2">REQUIRED SLIDES (6 SLIDES)</div>
+                <ol class="text-xs text-slate-700 space-y-1.5 list-decimal list-inside">
+                  <li><strong>Cover Slide</strong> — Team name, member details, chosen track, and project title.</li>
+                  <li><strong>Problem Statement</strong> — The exact problem and who faces it.</li>
+                  <li><strong>Proposed Solution</strong> — Core features and what makes your approach unique.</li>
+                  <li><strong>Tech Stack &amp; Architecture</strong> — Frameworks, APIs/AI models, and system flow.</li>
+                  <li><strong>6-Hour Execution Plan</strong> — What will be built during the 360-minute MVP sprint vs. future scope.</li>
+                  <li><strong>Expected Impact &amp; Wireframe</strong> — Optional UI sketch/Figma link and projected real-world value.</li>
+                </ol>
+              </div>
+              <button type="button" data-round1-register class="w-full brutal-btn py-2.5 text-xs font-mono mt-2">
+                REGISTER FOR ROUND 1 (UNSTOP) →
+              </button>
+            </div>
+
+            <!-- Round 2 -->
+            <div class="brutal-card card-green p-6 border-t-4 border-t-[#16a34a] space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-2.5 py-1 bg-[#16a34a] text-white border border-slate-900 font-mono text-xs font-bold">ROUND 2 // FINALE</span>
+                <span class="px-2.5 py-1 bg-[#ccff00] text-slate-900 border border-slate-900 font-mono text-xs font-bold">OFFLINE • IILM GURUGRAM</span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">Offline Finale — 20 Jan 2027 (IILM University, Gurugram)</h3>
+              <p class="text-sm text-slate-700">
+                <strong>Eligible Teams:</strong> Shortlisted teams from Round 1 only.
+              </p>
+              <div>
+                <div class="font-mono text-xs font-bold text-[#16a34a] mb-2">SCHEDULE BREAKDOWN</div>
+                <div class="font-mono text-xs space-y-2 text-slate-800">
+                  <div class="flex gap-3 border-b border-slate-200 pb-1.5"><span class="font-bold text-[#2563eb] shrink-0">8:00 – 9:00 AM</span><span>Registration, Lighting Lamp &amp; Ganesh Vandana</span></div>
+                  <div class="flex gap-3 border-b border-slate-200 pb-1.5"><span class="font-bold text-[#2563eb] shrink-0">9:00 – 1:00 PM</span><span>Hackathon Starts</span></div>
+                  <div class="flex gap-3 border-b border-slate-200 pb-1.5"><span class="font-bold text-[#16a34a] shrink-0">1:00 – 2:00 PM</span><span>Lunch Break</span></div>
+                  <div class="flex gap-3 border-b border-slate-200 pb-1.5"><span class="font-bold text-[#16a34a] shrink-0">2:00 – 4:00 PM</span><span>Hackathon Continues</span></div>
+                  <div class="flex gap-3 border-b border-slate-200 pb-1.5"><span class="font-bold text-[#ef4444] shrink-0">4:00 – 6:00 PM</span><span>Evaluation &amp; Pitches</span></div>
+                  <div class="flex gap-3"><span class="font-bold text-slate-900 shrink-0">6:00 – 7:00 PM</span><span>Results &amp; Closing</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <!-- Eligibility & Team Guidelines -->
+            <div class="brutal-card p-6 border-t-4 border-t-slate-900 space-y-3">
+              <div class="font-mono text-xs font-bold text-[#2563eb]">ELIGIBILITY &amp; TEAM GUIDELINES</div>
+              <ul class="text-sm text-slate-700 grid md:grid-cols-2 gap-x-8 gap-y-2 list-disc list-inside">
+                <li>Open to undergraduate students across all branches and years (beginners and experienced builders welcome).</li>
+                <li><strong>Team Size:</strong> 2 to 4 members per team. Inter-department and cross-year teams are allowed.</li>
+                <li>A participant can be part of only one team.</li>
+                <li><strong>What to bring (Round 2):</strong> Laptops, chargers, extension cords (recommended), college ID card, and valid registration confirmation.</li>
+              </ul>
+            </div>
+
+            <!-- Complete Rules & Submission Guidelines -->
+            <div class="brutal-card card-red p-6 border-t-4 border-t-[#ef4444] space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-mono text-xs font-bold text-[#ef4444]">COMPLETE OFFICIAL RULEBOOK (22 RULES)</div>
+              </div>
+              <ol class="text-xs sm:text-sm text-slate-700 grid md:grid-cols-2 gap-x-8 gap-y-2.5 list-decimal list-inside">
+                <li><strong>Registration &amp; Team Limit:</strong> Teams must register online before the deadline; each person can be on only one team per event.</li>
+                <li><strong>On-Campus Attendance &amp; Punctuality:</strong> Bring a valid college ID for on-campus rounds. Teams more than 10 minutes late for their slot may be disqualified.</li>
+                <li><strong>Hardware Check (if applicable):</strong> Robots and rigs must pass a safety and spec check before the first round.</li>
+                <li><strong>Allowed Tools &amp; Access:</strong> Use only the tools, data, and internet access permitted in the brief.</li>
+                <li><strong>Fair Play:</strong> Any plagiarism, tampering, or interference with another team results in disqualification.</li>
+                <li><strong>Decisions &amp; Updates:</strong> Judges' decisions are final. Organisers may update rules, with changes posted on the event page.</li>
+                <li><strong>Precedence &amp; Draft Status:</strong> The full rulebook lives on the Unstop listing (Unstop prevails if there is a conflict). These are draft rules; the final rulebook is published before registration closes.</li>
+                <li><strong>Deliverables &amp; Judging:</strong> Build an app for the problem statement, submit the source code and presentation before the deadline, and keep all team members on site. Judging covers UI/UX, performance, and scalability.</li>
+                <li><strong>Fresh Work Only:</strong> All code, designs, and assets must be created during the hackathon window. Pre-built projects or recycled codebases are not allowed.</li>
+                <li><strong>Open-Source &amp; APIs:</strong> Standard open-source libraries, frameworks, and public APIs are allowed if they are properly credited in the README.</li>
+                <li><strong>AI &amp; Code Generation Tools:</strong> AI coding assistants (e.g., Copilot, ChatGPT, Claude) are permitted only if teams disclose where they were used and can still explain their code to judges.</li>
+                <li><strong>Version Control:</strong> Teams must push code to a public (or organiser-accessible) Git repository with regular commits made during the event; a single bulk upload at the end may be flagged.</li>
+                <li><strong>Freeze Time:</strong> No code commits or edits to the presentation/submission link are allowed after the deadline. Late submissions will not be evaluated.</li>
+                <li><strong>Mandatory Deliverables:</strong> Each team must submit a working demo or deployed link, source code repository, a short README (setup instructions + tech stack), and a pitch deck/presentation.</li>
+                <li><strong>Live Demo Requirement:</strong> At least one team member must present live. Pre-recorded videos are only accepted as backups for minor technical glitches, not as substitutes for a working build.</li>
+                <li><strong>Code of Conduct:</strong> Harassment, discrimination, or disruptive behavior toward participants, volunteers, or judges leads to immediate disqualification and removal from the venue.</li>
+                <li><strong>Cross-Team Collaboration:</strong> Light troubleshooting or moral support is fine, but sharing code, designs, or core architecture across competing teams is prohibited.</li>
+                <li><strong>Stay On Site:</strong> All team members must remain inside the designated hackathon area unless checking out briefly with an organiser; sleeping/break zones may be used only as designated.</li>
+                <li><strong>Safety &amp; Equipment:</strong> Bring your own laptops, chargers, and adapters. Organisers are not responsible for lost or damaged personal items. Tampering with venue Wi-Fi, power, or hardware is forbidden.</li>
+                <li><strong>Tie-Breaker Criteria:</strong> In the event of a tie, judges may use a secondary score (typically technical execution or scalability) or conduct a 2-minute Q&amp;A round.</li>
+                <li><strong>Disqualification &amp; Prizes:</strong> Prize payouts require all winning team members to verify eligibility (valid college ID) and submit their final working code for review.</li>
+                <li><strong>Intellectual Property:</strong> Teams generally retain ownership of the code and ideas they build, though organisers may request permission to showcase winning projects, demos, or photos for promotional purposes.</li>
+              </ol>
+            </div>
           </div>
         </div>
-
-        <div id="events-grid" class="space-y-12"></div>
       </div>
     </section>
 
-    <!-- Dedicated Accommodation & Food Section (Separated from Competitions) -->
-    <section id="hospitality" class="no-print py-16 border-b-2 border-slate-900 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="font-mono text-xs font-bold text-[#16a34a] uppercase tracking-widest mb-2">02B // STAY &amp; CATERING</div>
-        <h2 class="text-3xl font-bold uppercase text-slate-900 mb-2">Accommodation &amp; Food Arrangement</h2>
-        <p class="text-sm text-slate-600 mb-8 max-w-2xl">Separate on-campus hostel/guesthouse stay and Café 3 meal arrangements for outstation and local participants.</p>
-
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="brutal-card card-blue p-6 border-t-4 border-t-[#2563eb] flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between font-mono text-xs mb-3">
-                <span class="px-2 py-0.5 bg-[#2563eb] text-white border border-slate-900 font-bold">ACCOMMODATION</span>
-                <span class="px-2 py-0.5 bg-[#ccff00] border border-slate-900 font-bold">₹400 / NIGHT</span>
-              </div>
-              <h3 class="text-xl font-bold text-slate-900">On-Campus Hostel / Guesthouse Stay</h3>
-              <p class="text-sm text-slate-600 mt-2">Safe, supervised campus stay for external college teams (1 or 2 nights) with Wi-Fi and power backup.</p>
-            </div>
-            <button data-book-hospitality="1-night" class="mt-5 w-full brutal-btn-blue py-2.5 text-xs font-mono">BOOK STAY (₹400/NIGHT) →</button>
-          </div>
-
-          <div class="brutal-card card-green p-6 border-t-4 border-t-[#16a34a] flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between font-mono text-xs mb-3">
-                <span class="px-2 py-0.5 bg-[#16a34a] text-white border border-slate-900 font-bold">MORNING &amp; BREAK</span>
-                <span class="px-2 py-0.5 bg-[#ccff00] border border-slate-900 font-bold">₹50</span>
-              </div>
-              <h3 class="text-xl font-bold text-slate-900">Snack &amp; Breakfast Pass</h3>
-              <p class="text-sm text-slate-600 mt-2">Morning breakfast and afternoon tea/snack refreshments served at Café 3.</p>
-            </div>
-            <button data-book-hospitality="snack" class="mt-5 w-full brutal-btn-green py-2.5 text-xs font-mono">ADD SNACK &amp; BREAKFAST (₹50) →</button>
-          </div>
-
-          <div class="brutal-card card-red p-6 border-t-4 border-t-[#ef4444] flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between font-mono text-xs mb-3">
-                <span class="px-2 py-0.5 bg-[#ef4444] text-white border border-slate-900 font-bold">FULL MEALS</span>
-                <span class="px-2 py-0.5 bg-[#ccff00] border border-slate-900 font-bold">₹88</span>
-              </div>
-              <h3 class="text-xl font-bold text-slate-900">Lunch &amp; Dinner Pass</h3>
-              <p class="text-sm text-slate-600 mt-2">Full hygienic lunch and dinner thali/buffet arrangement at the IILM University dining zone.</p>
-            </div>
-            <button data-book-hospitality="lunch" class="mt-5 w-full brutal-btn-red py-2.5 text-xs font-mono">ADD LUNCH &amp; DINNER (₹88) →</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Multi-Day Official Event Flow -->
+    <!-- Official Hackathon Flow -->
     <section id="schedule" class="no-print py-16 border-b-2 border-slate-900">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <div class="font-mono text-xs font-bold text-indigo-600 uppercase tracking-widest mb-2">03 // OFFICIAL EVENT FLOW</div>
-            <h2 class="text-3xl font-bold uppercase text-slate-900">2-Day Schedule (8:00 AM – 8:00 PM)</h2>
+            <div class="font-mono text-xs font-bold text-indigo-600 uppercase tracking-widest mb-2">03 // HACKATHON FLOW</div>
+            <h2 class="text-3xl font-bold uppercase text-slate-900">360-Minute Sprint Schedule</h2>
           </div>
-          <div class="flex gap-2 font-mono text-xs">
-            <button data-day="day1" class="day-tab px-4 py-2 border-2 border-slate-900 bg-[#ccff00] text-slate-900 font-bold">DAY 01 • 19 JAN (INNOVATION)</button>
-            <button data-day="day2" class="day-tab px-4 py-2 border-2 border-slate-900 bg-white text-slate-900 hover:bg-[#ccff00]/40">DAY 02 • 20 JAN (HACKATHON)</button>
+          <div class="font-mono text-xs px-3.5 py-2 border-2 border-slate-900 bg-[#ccff00] text-slate-900 font-bold">
+            6 HOURS NON-STOP • IILM GURUGRAM
           </div>
         </div>
-        <div id="schedule-list" class="grid md:grid-cols-2 gap-4"></div>
+        <div id="schedule-list" class="timeline-rail grid md:grid-cols-2 gap-5"></div>
+
+        <!-- Hackathon Tracks inside Hackathon Flow -->
+        <div class="mt-14 pt-10 border-t-2 border-slate-900">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <div class="font-mono text-xs font-bold text-[#2563eb] uppercase tracking-widest mb-1">03B // HACKATHON TRACKS</div>
+              <h3 class="text-2xl sm:text-3xl font-bold uppercase text-slate-900">5 Build Domains</h3>
+            </div>
+            <span class="font-mono text-xs font-bold px-3 py-1.5 bg-white border-2 border-slate-900 text-slate-900">
+              PICK 1 TRACK • SHIP IN 360 MIN
+            </span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="brutal-card card-blue p-6 border-t-4 border-t-[#2563eb] flex flex-col justify-between reveal-up">
+              <div>
+                <div class="flex items-center justify-between gap-2 font-mono text-xs mb-3">
+                  <span class="px-2 py-0.5 bg-[#2563eb] text-white border border-slate-900 font-bold">TRACK 01</span>
+                </div>
+                <h4 class="text-xl font-bold text-slate-900">Agentic AI &amp; GenAI</h4>
+                <p class="text-sm text-slate-600 mt-2">Autonomous workflows, LLM-powered study/work assistants, RAG bots, or prompt-to-product tools.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200 font-mono text-xs text-slate-700">
+                <span class="font-bold text-slate-900">IDEAL STACK:</span> Python, FastAPI, LangGraph, Gemini/OpenAI APIs
+              </div>
+            </div>
+
+            <div class="brutal-card card-green p-6 border-t-4 border-t-[#16a34a] flex flex-col justify-between reveal-up">
+              <div>
+                <div class="flex items-center justify-between gap-2 font-mono text-xs mb-3">
+                  <span class="px-2 py-0.5 bg-[#16a34a] text-white border border-slate-900 font-bold">TRACK 02</span>
+                </div>
+                <h4 class="text-xl font-bold text-slate-900">Campus &amp; EdTech Solutions</h4>
+                <p class="text-sm text-slate-600 mt-2">Tools that solve real student pain points—smart attendance, exam/study planners, hostel/mess feedback, or peer collaboration.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200 font-mono text-xs text-slate-700">
+                <span class="font-bold text-slate-900">IDEAL STACK:</span> React/Next.js, Firebase, Supabase
+              </div>
+            </div>
+
+            <div class="brutal-card card-green p-6 border-t-4 border-t-[#16a34a] flex flex-col justify-between reveal-up">
+              <div>
+                <div class="flex items-center justify-between gap-2 font-mono text-xs mb-3">
+                  <span class="px-2 py-0.5 bg-[#16a34a] text-white border border-slate-900 font-bold">TRACK 03</span>
+                </div>
+                <h4 class="text-xl font-bold text-slate-900">Sustainability &amp; Social Impact</h4>
+                <p class="text-sm text-slate-600 mt-2">Food waste matching, carbon trackers, accessibility tools, or local civic problem solvers.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200 font-mono text-xs text-slate-700">
+                <span class="font-bold text-slate-900">IDEAL STACK:</span> Web/mobile apps + Maps/Vision APIs
+              </div>
+            </div>
+
+            <div class="brutal-card card-red p-6 border-t-4 border-t-[#ef4444] flex flex-col justify-between reveal-up">
+              <div>
+                <div class="flex items-center justify-between gap-2 font-mono text-xs mb-3">
+                  <span class="px-2 py-0.5 bg-[#ef4444] text-white border border-slate-900 font-bold">TRACK 04</span>
+                </div>
+                <h4 class="text-xl font-bold text-slate-900">Cybersecurity &amp; Digital Trust</h4>
+                <p class="text-sm text-slate-600 mt-2">Phishing/scam detectors, fake-news checkers, privacy utilities, or secure auth prototypes.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200 font-mono text-xs text-slate-700">
+                <span class="font-bold text-slate-900">IDEAL STACK:</span> NLP/ML classifiers, browser extensions
+              </div>
+            </div>
+
+            <div class="brutal-card card-blue p-6 border-t-4 border-t-[#2563eb] flex flex-col justify-between reveal-up sm:col-span-2 lg:col-span-2">
+              <div>
+                <div class="flex items-center justify-between gap-2 font-mono text-xs mb-3">
+                  <span class="px-2 py-0.5 bg-[#2563eb] text-white border border-slate-900 font-bold">TRACK 05</span>
+                </div>
+                <h4 class="text-xl font-bold text-slate-900">Web &amp; App Dev (Open Innovation)</h4>
+                <p class="text-sm text-slate-600 mt-2">Catch-all builder track for productivity apps, developer tools, FinTech dashboards, or creative side projects.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200 font-mono text-xs text-slate-700">
+                <span class="font-bold text-slate-900">IDEAL STACK:</span> Any stack
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 p-4 bg-[#ccff00] border-2 border-slate-900 font-mono text-xs text-slate-900 flex flex-wrap items-center gap-2">
+            <span class="font-bold uppercase">SPECIAL AWARDS:</span>
+            <span class="px-2 py-0.5 bg-white border border-slate-900 font-bold">Best UI/UX &amp; Product Design</span>
+            <span class="px-2 py-0.5 bg-white border border-slate-900 font-bold">Best First-Year Team</span>
+            <span class="px-2 py-0.5 bg-white border border-slate-900 font-bold">Best AI Integration</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -402,6 +595,7 @@
               <div class="text-sm text-slate-600 mt-1">Designing, UI/UX, Animations &amp; Testing</div>
               <div class="mt-4 pt-4 border-t border-slate-200 font-mono text-xs space-y-1 text-slate-700">
                 <div>EMAIL: divjot.singh.ug25@iilm.edu</div>
+                <div>PHONE: +91 8860026751</div>
               </div>
             </div>
           </div>
@@ -432,7 +626,7 @@
           <h2 class="text-3xl font-bold uppercase text-slate-900 mb-6">Frequently Asked Questions</h2>
           <div class="space-y-3" id="faq-list">
             <details class="bg-white border-2 border-slate-900 p-4" open>
-              <summary class="font-bold cursor-pointer">How do I receive my SYNAPSE '27 digital pass?</summary>
+              <summary class="font-bold cursor-pointer">How do I receive my 360° Sprint digital pass?</summary>
               <p class="text-sm text-slate-600 mt-2">Immediately after registration and payment confirmation, your digital ticket with a unique QR code is displayed on screen and emailed to you.</p>
             </details>
             <details class="bg-white border-2 border-slate-900 p-4">
@@ -472,7 +666,7 @@
           <span class="w-2.5 h-2.5 bg-[#16a34a] border border-slate-900"></span>
           <span class="w-2.5 h-2.5 bg-[#ccff00] border border-slate-900"></span>
         </span>
-        <strong class="text-slate-900">SYNAPSE '27</strong> • Initiated by <span class="text-[#2563eb] font-bold">VERVE Club, IILM University</span>
+        <strong class="text-slate-900">360° SPRINT</strong> • Initiated by <span class="text-[#2563eb] font-bold">VERVE Club, IILM University</span>
       </div>
       <div class="flex flex-wrap items-center gap-4">
         <a href="/privacy" class="underline hover:text-slate-900">Privacy &amp; Data Rights</a>
@@ -481,13 +675,16 @@
     </div>
   </footer>
 
+  <!-- Toast Notification -->
+  <div id="pass-status-toast" class="no-print hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-[110] sm:max-w-sm bg-slate-900 text-[#ccff00] border-2 border-[#ccff00] shadow-[6px_6px_0_#ef4444] px-4 py-3 font-mono text-xs font-bold"></div>
+
   <!-- Registration Modal -->
   <div id="register-modal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-xl bg-white border-2 border-slate-900 shadow-[8px_8px_0_#4f46e5] max-h-[92vh] overflow-y-auto p-6">
       <div class="flex items-center justify-between pb-4 border-b-2 border-slate-200">
         <div>
           <div class="font-mono text-xs font-bold text-indigo-600">STEP 01 // STUDENT REGISTRATION</div>
-          <h3 class="text-xl font-bold uppercase text-slate-900">SYNAPSE '27 Pass</h3>
+          <h3 class="text-xl font-bold uppercase text-slate-900">360° Sprint Pass</h3>
         </div>
         <button id="close-register-modal" aria-label="Close" class="font-mono font-bold text-base px-2.5 py-0.5 border-2 border-slate-900 hover:bg-red-500 hover:text-white transition-colors">✕</button>
       </div>

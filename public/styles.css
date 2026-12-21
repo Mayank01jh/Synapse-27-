@@ -26,6 +26,8 @@ html {
   scroll-behavior: smooth;
   background-color: var(--bg);
   color: var(--text);
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -36,6 +38,7 @@ body {
     linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
   background-size: 40px 40px;
+  max-width: 100%;
   overflow-x: hidden;
 }
 
@@ -609,6 +612,44 @@ body {
   display: inline-block;
 }
 
+.sprint-title-anim {
+  background: linear-gradient(90deg, #0f172a 0%, #2563eb 35%, #ef4444 65%, #0f172a 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sprintGradientFlow 4.2s linear infinite;
+}
+
+body.cyber-mode .sprint-title-anim {
+  background: linear-gradient(90deg, #ccff00 0%, #38bdf8 35%, #ef4444 65%, #ccff00 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes sprintGradientFlow {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+.sprint-tagline-badge {
+  position: relative;
+  animation: taglinePopIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes taglinePopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .glitch-title:hover,
 .glitch-title.is-glitching {
   animation: cyberGlitch 0.35s steps(2, end) 2;
@@ -657,6 +698,320 @@ body {
   transform: translateY(-100%);
   opacity: 0;
   pointer-events: none;
+}
+
+/* --- Section HUD --- */
+.section-hud {
+  position: fixed;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 35;
+  display: none;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+@media (min-width: 1280px) {
+  .section-hud {
+    display: flex;
+  }
+}
+
+.hud-dot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.hud-dot-box {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.hud-dot.is-active {
+  color: var(--text);
+  transform: translateX(-3px);
+}
+
+.hud-dot.is-active .hud-dot-box {
+  background: var(--yellow);
+  transform: scale(1.25);
+}
+
+/* --- Holographic Ticket Foil Tilt --- */
+.holo-ticket {
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease;
+}
+
+.holo-ticket::before {
+  background-position: var(--holo-x, 50%) var(--holo-y, 50%);
+  transition: opacity 0.2s ease;
+}
+
+/* --- Schedule Timeline --- */
+.timeline-rail {
+  position: relative;
+  padding-left: 1.75rem;
+  border-left: 3px solid var(--border);
+}
+
+.timeline-card {
+  position: relative;
+  opacity: 0;
+  transform: translateX(-12px);
+  animation: timelineSlide 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--stagger-delay, 0ms);
+}
+
+.timeline-node {
+  position: absolute;
+  left: -2.35rem;
+  top: 1.25rem;
+  width: 14px;
+  height: 14px;
+  background: var(--yellow);
+  border: 2px solid var(--border);
+  box-shadow: 2px 2px 0 var(--border);
+}
+
+@keyframes timelineSlide {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* --- Reverse Marquee & Venue Cards --- */
+.marquee-track-reverse {
+  display: flex;
+  gap: 2rem;
+  width: max-content;
+  animation: marqueeReverse 32s linear infinite;
+}
+
+@keyframes marqueeReverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.venue-zone-card {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.venue-zone-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--yellow), 6px 6px 0 2px var(--border);
+}
+
+/* --- Small Custom Neo-Brutalist Pointer Cursor (Desktop Only) --- */
+@media (pointer: fine) {
+  body.has-cyber-cursor,
+  body.has-cyber-cursor * {
+    cursor: none !important;
+  }
+  .cyber-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    z-index: 120;
+    transform: translate(-2px, -2px);
+    transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.15s ease;
+  }
+  .cyber-cursor.is-hovering {
+    transform: translate(-2px, -2px) scale(1.22);
+  }
+  .cyber-cursor.is-hovering polygon {
+    fill: #2563eb;
+    stroke: #ffffff;
+  }
+  .cyber-cursor.is-clicking {
+    transform: translate(-2px, -2px) scale(0.86);
+  }
+  .cyber-cursor.is-hidden {
+    opacity: 0;
+  }
+}
+
+/* --- Cyber Dark Mode Theme --- */
+body.cyber-mode {
+  --bg: #070b14;
+  --surface: #0f172a;
+  --surface-2: #1e293b;
+  --border: #ccff00;
+  --muted-border: #334155;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  background-color: var(--bg);
+  color: var(--text);
+  background-image:
+    linear-gradient(to right, rgba(204, 255, 0, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(204, 255, 0, 0.06) 1px, transparent 1px);
+}
+
+body.cyber-mode header,
+body.cyber-mode .bg-white,
+body.cyber-mode .bg-white\/95,
+body.cyber-mode .bg-white\/70,
+body.cyber-mode .bg-white\/50,
+body.cyber-mode .bg-slate-50 {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+body.cyber-mode .bg-slate-100 {
+  background-color: #1e293b !important;
+  color: #ccff00 !important;
+}
+
+body.cyber-mode .text-slate-900,
+body.cyber-mode .text-slate-800 {
+  color: #f8fafc !important;
+}
+
+body.cyber-mode .text-slate-700,
+body.cyber-mode .text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+body.cyber-mode .border-slate-900 {
+  border-color: #ccff00 !important;
+}
+
+body.cyber-mode .bg-\[\#ccff00\],
+body.cyber-mode .bg-\[\#ccff00\] * {
+  color: #0f172a !important;
+}
+
+body.cyber-mode .brutal-btn,
+body.cyber-mode .track-pill.is-active {
+  color: #0f172a !important;
+}
+
+body.cyber-mode .brutal-btn-outline {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+body.cyber-mode input,
+body.cyber-mode select {
+  background-color: #090d16 !important;
+  color: #f8fafc !important;
+  border-color: #ccff00 !important;
+}
+
+/* --- Responsive Adjustments (iPhone / iPad / Small Screens) --- */
+@media (max-width: 639px) {
+  .timeline-rail {
+    padding-left: 1.25rem;
+  }
+  .timeline-node {
+    left: -1.75rem;
+    width: 12px;
+    height: 12px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .event-card.is-tilting,
+  .brutal-card:hover {
+    transform: none;
+  }
+}
+
+/* --- Animated Lock Icon on Claim Pass Button --- */
+.pass-lock-svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  animation: passLockFloat 2.4s ease-in-out infinite;
+}
+
+.pass-lock-shackle {
+  transform-origin: 12px 11px;
+  animation: passShacklePulse 2.4s ease-in-out infinite;
+}
+
+#hero-register-btn:hover .pass-lock-svg {
+  animation: passLockJiggle 0.4s ease-in-out;
+}
+
+@keyframes passLockFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+}
+
+@keyframes passShacklePulse {
+  0%, 80%, 100% { transform: translateY(0); }
+  90% { transform: translateY(-1.5px); }
+}
+
+@keyframes passLockJiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+
+/* --- Animated 360° Sprint Circular Logo --- */
+.sprint-circle-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  box-shadow: 2px 2px 0 var(--border);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+}
+
+.sprint-circle-logo:hover {
+  transform: translate(-1px, -1px) scale(1.08);
+  box-shadow: 4px 4px 0 var(--yellow), 4px 4px 0 2px var(--border);
+}
+
+.sprint-circle-logo:hover .logo-clock-ring {
+  animation-duration: 4s;
+}
+
+.logo-clock-ring {
+  transform-origin: 50px 50px;
+  animation: logoClockSpin 14s linear infinite;
+}
+
+.logo-inner-arc {
+  transform-origin: 50px 50px;
+  animation: logoClockSpinReverse 10s linear infinite;
+}
+
+@keyframes logoClockSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes logoClockSpinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.logo-code-tag {
+  animation: logoTagPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes logoTagPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.78; }
 }
 
 @media print {

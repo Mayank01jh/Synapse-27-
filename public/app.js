@@ -1,5 +1,8 @@
 'use strict';
 
+const ROUND_1_REGISTER_URL = ''; // Paste Round 1 Unstop registration link here when ready
+const ROUND_2_PASSES_LOCKED = true;
+
 let allEvents = [];
 let activeTrack = 'all';
 let searchTerm = '';
@@ -7,23 +10,13 @@ let pendingCheckout = null;
 let selectedPayMethod = 'UPI';
 
 const SCHEDULE_DATA = {
-  day1: [
-    { time: '8:00 AM – 9:00 AM', stage: 'Main Gate & Auditorium', title: 'Registration, Event IDs, Lamp Lighting & Ganesh Vandana', tag: 'OPENING' },
-    { time: '9:00 AM – 2:00 PM', stage: 'New Building Lab 01', title: 'Prompt Wars — Powered by Hack2Skill (Win ₹10K)', tag: 'AI' },
-    { time: '2:00 PM – 3:00 PM', stage: 'Café 3 & Lawn', title: 'Lunch Break', tag: 'BREAK' },
-    { time: '1:00 PM – 4:30 PM', stage: 'New Building Cyber Lab', title: 'Capture The Flag (CTF) Cybersecurity Challenge', tag: 'SECURITY' },
-    { time: 'PS 1 • Parallel', stage: 'New Building Studio 02', title: 'UI/UX Design Competition (Goodies & Certificates)', tag: 'PS 1' },
-    { time: 'PS 2 • Parallel', stage: 'Auditorium', title: 'Tech Quiz — Computers, Programming & AI (Goodies)', tag: 'PS 2' },
-    { time: '6:00 PM – 7:30 PM', stage: 'Lawn & Auditorium', title: 'Treasure Hunt & Tech Debate', tag: 'EVENING' },
-    { time: '7:30 PM onwards', stage: 'Auditorium', title: 'Day 1 Closing & Innovator Networking', tag: 'CLOSING' }
-  ],
-  day2: [
-    { time: '8:00 AM – 9:00 AM', stage: 'Main Gate & Auditorium', title: 'Day 2 Registration & Welcome Briefing', tag: 'OPENING' },
-    { time: '9:00 AM – 3:00 PM', stage: 'New Building & Auditorium', title: '6-Hour Hackathon — Software & Hardware (₹20K Pool)', tag: 'HACKATHON' },
-    { time: '9:00 AM – 3:00 PM', stage: 'Lawn Area & Café 3', title: 'Tech Expo & Guess the Gadget', tag: 'EXPO' },
-    { time: '3:00 PM – 4:00 PM', stage: 'Café 3', title: 'Break & Refreshments', tag: 'BREAK' },
-    { time: '4:00 PM – 5:30 PM', stage: 'Auditorium & Café 3', title: 'Workshops (+ Goodies + Certificates), Innovation Pitching & Logo Guessing', tag: 'WORKSHOPS' },
-    { time: '6:00 PM – 8:00 PM', stage: 'Auditorium', title: 'JAM Session, Prize Distribution & Closing Ceremony', tag: 'FINALE' }
+  sprint: [
+    { time: '8:00 AM – 9:00 AM', stage: 'IILM University, Gurugram', title: 'Registration, Lighting Lamp & Ganesh Vandana', tag: 'OPENING' },
+    { time: '9:00 AM – 1:00 PM', stage: 'IILM University, Gurugram', title: 'Hackathon Starts — Core Architecture & Build', tag: 'SPRINT 01' },
+    { time: '1:00 PM – 2:00 PM', stage: 'IILM University, Gurugram', title: 'Lunch Break', tag: 'BREAK' },
+    { time: '2:00 PM – 4:00 PM', stage: 'IILM University, Gurugram', title: 'Hackathon Continues — Feature Polish & Demo Prep', tag: 'SPRINT 02' },
+    { time: '4:00 PM – 6:00 PM', stage: 'IILM University, Gurugram', title: 'Evaluation & Live Pitches', tag: 'PITCHES' },
+    { time: '6:00 PM – 7:00 PM', stage: 'IILM University, Gurugram', title: 'Results & Closing Ceremony', tag: 'RESULTS' }
   ]
 };
 
@@ -34,7 +27,7 @@ function initCountdown() {
   const secsEl = document.getElementById('cd-secs');
   if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
 
-  const target = new Date('2027-01-19T08:00:00+05:30').getTime();
+  const target = new Date('2027-01-11T08:00:00+05:30').getTime();
 
   const tick = () => {
     const diff = Math.max(0, target - Date.now());
@@ -287,8 +280,10 @@ function renderSchedule(dayKey) {
   list.innerHTML = items
     .map((item, idx) => {
       const c = palette[idx % palette.length];
+      const delay = Math.min(idx * 55, 330);
       return `
-      <div class="p-4 bg-white border-2 border-slate-900 ${c.shadow} flex items-start justify-between gap-4">
+      <div class="timeline-card p-4 bg-white border-2 border-slate-900 ${c.shadow} flex items-start justify-between gap-4" style="--stagger-delay: ${delay}ms;">
+        <span class="timeline-node" aria-hidden="true"></span>
         <div>
           <div class="font-mono text-xs font-bold text-[#2563eb]">${escapeHtml(item.time)} • ${escapeHtml(item.stage)}</div>
           <div class="font-bold text-base mt-1 text-slate-900">${escapeHtml(item.title)}</div>
@@ -377,7 +372,7 @@ function renderTicketCard(ticket, emailInfo = {}) {
   card.innerHTML = `
     <div class="relative z-10 flex flex-col sm:flex-row justify-between gap-6">
       <div class="flex-1 space-y-3">
-        <div class="font-mono text-xs font-bold text-indigo-700 tracking-widest">SYNAPSE '27 // VERVE CLUB IILM UNIVERSITY</div>
+        <div class="font-mono text-xs font-bold text-indigo-700 tracking-widest">360° SPRINT // VERVE CLUB IILM UNIVERSITY</div>
         <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900">${escapeHtml(ticket.ticketId)}</div>
         <div class="grid grid-cols-2 gap-3 pt-2 text-sm">
           <div>
@@ -417,7 +412,7 @@ function renderTicketCard(ticket, emailInfo = {}) {
     </div>
     <div class="relative z-10 mt-4 pt-3 border-t border-slate-300 font-mono text-[11px] text-slate-600 flex justify-between">
       <span>Initiated by VERVE Club, IILM University</span>
-      <span>19–20 Jan 2027 • Gurugram</span>
+      <span>20 Jan 2027 • IILM University, Gurugram</span>
     </div>
   `;
   section.classList.remove('hidden');
@@ -465,7 +460,7 @@ function initHeroMatrix() {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const chars = '01SYNAPSE27{}<>/[]#$@*&'.split('');
+  const chars = '01360SPRINT{}<>/[]#$@*&'.split('');
   const fontSize = 14;
   let columns = 0;
   let drops = [];
@@ -522,7 +517,7 @@ function initHackerTerminal() {
   if (!out) return;
 
   const sequences = [
-    { cmd: 'ssh -i ~/.ssh/verve_key root@synapse27.iilm', res: '[OK] Handshake verified -> IILM Gurugram Node', color: 'text-emerald-400' },
+    { cmd: 'ssh -i ~/.ssh/verve_key root@360sprint.iilm', res: '[OK] Handshake verified -> IILM Gurugram Node', color: 'text-emerald-400' },
     { cmd: 'nmap -sV --script=ctf-enum 19.01.2027/24', res: '[FOUND] 14_events.json • 5 tracks online', color: 'text-sky-400' },
     { cmd: 'python3 exploit_prompt_wars.py --mode=turbo', res: '[INJECTED] AI + Cyber + Hardware payloads ready', color: 'text-[#ccff00]' },
     { cmd: 'cargo build --release --target=hackathon-6hr', res: '[COMPILED] 0 errors • Prize pool unlocked', color: 'text-emerald-400' },
@@ -634,7 +629,7 @@ function initHackerIntro() {
   if (canvas) {
     const ctx = canvas.getContext('2d');
     if (ctx) {
-      const chars = '01SYNAPSE27{}<>/[]#$@'.split('');
+      const chars = '01360SPRINT{}<>/[]#$@'.split('');
       const fontSize = 15;
       let cols = 0;
       let drops = [];
@@ -672,11 +667,11 @@ function initHackerIntro() {
   }
 
   const logSteps = [
-    { at: 12, text: '$ ssh root@synapse27.iilm.edu.in', cls: 'text-slate-300' },
+    { at: 12, text: '$ ssh root@360sprint.iilm.edu.in', cls: 'text-slate-300' },
     { at: 32, text: '[OK] Bypassing boredom_firewall... DONE', cls: 'text-emerald-400' },
     { at: 55, text: '[OK] Loading 14_competitions + 5_tracks.bin', cls: 'text-sky-400' },
-    { at: 78, text: '[OK] Arming 6-HR Hackathon & CTF Arena', cls: 'text-[#ccff00]' },
-    { at: 96, text: '[BREACH COMPLETE] Welcome to SYNAPSE \'27!', cls: 'text-rose-400 font-bold' }
+    { at: 78, text: '[OK] Arming Build Full-Circle in 360 Minutes', cls: 'text-[#ccff00]' },
+    { at: 96, text: '[BREACH COMPLETE] Welcome to 360° SPRINT!', cls: 'text-rose-400 font-bold' }
   ];
 
   let nextLog = 0;
@@ -721,7 +716,7 @@ function initHackerIntro() {
 
     if (pct >= 100) {
       if (statusEl) {
-        statusEl.textContent = 'ACCESS GRANTED — LAUNCHING SYNAPSE \'27...';
+        statusEl.textContent = 'ACCESS GRANTED — LAUNCHING 360° SPRINT...';
         statusEl.className = 'text-[#ccff00] font-bold';
       }
       setTimeout(unlock, 380);
@@ -734,15 +729,128 @@ function initHackerIntro() {
   requestAnimationFrame(stepProgress);
 }
 
+function initCyberMode() {
+  const btn = document.getElementById('cyber-mode-btn');
+  if (!btn) return;
+  const apply = (enabled) => {
+    document.body.classList.toggle('cyber-mode', enabled);
+    btn.textContent = enabled ? '☀ LIGHT' : '☾ CYBER';
+    try {
+      localStorage.setItem('synapse_cyber_mode', enabled ? '1' : '0');
+    } catch {
+      // ignore
+    }
+  };
+  try {
+    if (localStorage.getItem('synapse_cyber_mode') === '1') apply(true);
+  } catch {
+    // ignore
+  }
+  btn.addEventListener('click', () => {
+    apply(!document.body.classList.contains('cyber-mode'));
+  });
+}
+
+function initScrollHud() {
+  const hudDots = Array.from(document.querySelectorAll('#section-hud [data-hud]'));
+  const sectionIds = hudDots.map((d) => d.getAttribute('data-hud'));
+
+  const update = () => {
+    let activeId = sectionIds[0];
+    for (const id of sectionIds) {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.42) {
+        activeId = id;
+      }
+    }
+    hudDots.forEach((dot) => {
+      dot.classList.toggle('is-active', dot.getAttribute('data-hud') === activeId);
+    });
+  };
+
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
+function initHoloTicketTilt() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.addEventListener('mousemove', (e) => {
+    const ticket = e.target.closest?.('.holo-ticket');
+    if (!ticket) return;
+    const rect = ticket.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    ticket.style.transform = `perspective(900px) rotateX(${(-ny * 5).toFixed(2)}deg) rotateY(${(nx * 5).toFixed(2)}deg)`;
+    ticket.style.setProperty('--holo-x', `${((nx + 0.5) * 100).toFixed(1)}%`);
+    ticket.style.setProperty('--holo-y', `${((ny + 0.5) * 100).toFixed(1)}%`);
+  });
+  document.addEventListener('mouseout', (e) => {
+    const ticket = e.target.closest?.('.holo-ticket');
+    if (ticket && !ticket.contains(e.relatedTarget)) {
+      ticket.style.transform = '';
+    }
+  });
+}
+
+function initCyberCursor() {
+  const cursor = document.getElementById('cyber-cursor');
+  if (!cursor || !window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+  document.body.classList.add('has-cyber-cursor');
+  document.addEventListener('mousemove', (e) => {
+    cursor.classList.remove('is-hidden');
+    cursor.style.left = `${e.clientX}px`;
+    cursor.style.top = `${e.clientY}px`;
+    const interactive = e.target.closest?.('a, button, input, select, .event-card, .venue-zone-card');
+    cursor.classList.toggle('is-hovering', Boolean(interactive));
+  });
+  document.addEventListener('mousedown', () => cursor.classList.add('is-clicking'));
+  document.addEventListener('mouseup', () => cursor.classList.remove('is-clicking'));
+  document.addEventListener('mouseleave', () => cursor.classList.add('is-hidden'));
+}
+
+function showStatusToast(message) {
+  const toast = document.getElementById('pass-status-toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.remove('hidden');
+  clearTimeout(showStatusToast._timer);
+  showStatusToast._timer = setTimeout(() => {
+    toast.classList.add('hidden');
+  }, 3400);
+}
+
+function handleLockedRound2Click(btn) {
+  if (btn) {
+    btn.classList.remove('overclock-shake');
+    void btn.offsetWidth;
+    btn.classList.add('overclock-shake');
+  }
+  showStatusToast('🔒 Round 2 Passes Locked — Clear Round 1 (Unstop) screening first!');
+}
+
+function handleRound1Register() {
+  if (ROUND_1_REGISTER_URL) {
+    window.open(ROUND_1_REGISTER_URL, '_blank', 'noopener,noreferrer');
+    return;
+  }
+  showStatusToast('Round 1 Unstop registration link will be live shortly!');
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   if (window.SynapseCartoons) window.SynapseCartoons.mountCartoons();
+  initCyberMode();
+  initScrollHud();
+  initHoloTicketTilt();
+  initCyberCursor();
   initHackerIntro();
   initHeroMatrix();
   initHackerTerminal();
   initCountdown();
   observeReveals();
   await loadEvents();
-  renderSchedule('day1');
+  renderSchedule('sprint');
 
   const params = new URLSearchParams(window.location.search);
   const ticketParam = params.get('ticket');
@@ -758,8 +866,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
-  document.getElementById('open-register-nav')?.addEventListener('click', () => openRegisterModal());
-  document.getElementById('hero-register-btn')?.addEventListener('click', () => openRegisterModal());
+  document.getElementById('open-register-nav')?.addEventListener('click', (e) => {
+    if (ROUND_2_PASSES_LOCKED) return handleLockedRound2Click(e.currentTarget);
+    openRegisterModal();
+  });
+  document.getElementById('hero-register-btn')?.addEventListener('click', (e) => {
+    if (ROUND_2_PASSES_LOCKED) return handleLockedRound2Click(e.currentTarget);
+    openRegisterModal();
+  });
+  document.getElementById('hackathon-register-btn')?.addEventListener('click', () => handleRound1Register());
+  document.querySelectorAll('[data-round1-register]').forEach((btn) => {
+    btn.addEventListener('click', () => handleRound1Register());
+  });
   document.getElementById('close-register-modal')?.addEventListener('click', closeRegisterModal);
   document.getElementById('close-payment-modal')?.addEventListener('click', closePaymentModal);
   document.getElementById('reg-event-select')?.addEventListener('change', updateCalculatedFee);

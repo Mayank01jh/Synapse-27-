@@ -3,6 +3,40 @@
 // Custom SVG Cartoons & Mascots designed for SYNAPSE '27 — VERVE Club, IILM University
 
 const CARTOONS = {
+  sprintLogoCircle: `
+    <svg viewBox="0 0 100 100" class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 select-none" aria-hidden="true">
+      <defs>
+        <linearGradient id="sprintLimeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#d9ff33"/>
+          <stop offset="100%" stop-color="#a3e635"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Crisp Outer Neo-Brutalist Disc -->
+      <circle cx="50" cy="50" r="45" fill="#0f172a" stroke="#0f172a" stroke-width="2"/>
+
+      <!-- Precision Rotating Clock Tick Dial -->
+      <g class="logo-clock-ring">
+        <circle cx="50" cy="50" r="39" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="1.5 4.6"/>
+        <!-- Neon Sweep Arc + Clean Arrowhead -->
+        <path d="M 50 11 A 39 39 0 1 1 17 70" fill="none" stroke="url(#sprintLimeGrad)" stroke-width="4.5" stroke-linecap="round"/>
+        <polygon points="50,5 58,12 48,17" fill="#ccff00"/>
+        <!-- Orbiting Neon Spark Dot -->
+        <circle cx="17" cy="70" r="3.2" fill="#ccff00"/>
+      </g>
+
+      <!-- Counter-Rotating Inner Technical Ring -->
+      <g class="logo-inner-arc">
+        <circle cx="50" cy="50" r="30.5" fill="none" stroke="#ccff00" stroke-width="1.2" stroke-dasharray="10 6" opacity="0.75"/>
+      </g>
+
+      <!-- Inner Core -->
+      <circle cx="50" cy="50" r="25" fill="#ffffff" stroke="#ccff00" stroke-width="2"/>
+      <text x="50" y="53.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" letter-spacing="-0.5" fill="#0f172a">360°</text>
+      <text x="50" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="5.8" letter-spacing="1.2" fill="#2563eb">SPRINT</text>
+    </svg>
+  `,
+
   hackerCoder: `
     <svg viewBox="0 0 280 210" class="w-64 h-48 mx-auto select-none" aria-label="Animated Hacker Coding">
       <!-- Floating Cyber Sparks & Code Chips -->
@@ -60,7 +94,7 @@ const CARTOONS = {
       <!-- Glowing Laptop / Cyberdeck -->
       <polygon points="84,176 94,142 186,142 196,176" fill="#1e293b" stroke="#0f172a" stroke-width="3.5"/>
       <rect x="98" y="146" width="84" height="24" rx="2" fill="#0f172a" stroke="#ccff00" stroke-width="1.8"/>
-      <text x="140" y="162" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="bold" font-size="11" fill="#ccff00" class="hacker-screen-pulse">SYNAPSE_27</text>
+      <text x="140" y="162" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="bold" font-size="11" fill="#ccff00" class="hacker-screen-pulse">360_SPRINT</text>
 
       <!-- Animated Typing Hands -->
       <g class="hacker-hand-left">
@@ -106,7 +140,7 @@ const CARTOONS = {
       <rect x="68" y="114" width="84" height="58" rx="12" fill="#ccff00" stroke="#0f172a" stroke-width="4"/>
       <!-- Chest Badge -->
       <rect x="86" y="128" width="48" height="26" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
-      <text x="110" y="146" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="bold" font-size="13" fill="#0f172a">SYN27</text>
+      <text x="110" y="146" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="bold" font-size="13" fill="#0f172a">360°</text>
 
       <!-- Waving Left Arm -->
       <g class="cartoon-wave">
@@ -170,6 +204,10 @@ const CARTOONS = {
 };
 
 function mountCartoons() {
+  document.querySelectorAll('[data-sprint-logo]').forEach((slot) => {
+    slot.innerHTML = CARTOONS.sprintLogoCircle;
+  });
+
   const heroSlot = document.getElementById('cartoon-hero-mascot');
   if (heroSlot) heroSlot.innerHTML = CARTOONS.hackerCoder;
 
